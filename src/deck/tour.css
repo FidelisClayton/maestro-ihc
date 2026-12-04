@@ -1,0 +1,13 @@
+/* App tour: camera over the real app, spotlight only once the camera has landed. */
+.tour .cam { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tour .cam[data-snap="false"] { transition: transform 800ms var(--ease-io); }
+}
+.tour .cam .spot {
+  opacity: 0;
+  transition: opacity 120ms var(--ease-out);
+}
+.tour .cam .spot[data-on="true"] {
+  opacity: 1;
+  transition: opacity 220ms var(--ease-out);
+}

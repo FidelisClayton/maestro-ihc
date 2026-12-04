@@ -17,6 +17,8 @@ export function Inbox() {
   const m = useMobile()
   // Phone: list first, a tap opens the request full width. Answering removes it from `pending`, which returns to the list.
   const [open, setOpen] = useState<string | null>(null)
+  // Nothing is picked until Pedro picks; keys 1/2/A/N pick, Enter confirms.
+  const [picks, setPicks] = useState<Record<string, string>>({})
   const detail = m && open !== null && pending.some((r) => r.id === open)
 
   useEffect(() => {
@@ -34,12 +36,12 @@ export function Inbox() {
       }
       const opt = cur.options.find((o) => o.key === k)
       // Enter on a focused button activates that button natively.
-      if (k === "enter" && !(t instanceof HTMLButtonElement || (t instanceof HTMLElement && t.tagName === "SUMMARY"))) d({ type: "answer", id: cur.id, opt: cur.options.find((o) => o.rec)!.key })
-      else if (opt) d({ type: "answer", id: cur.id, opt: opt.key })
+      if (k === "enter") { if (picks[cur.id] && !(t instanceof HTMLButtonElement || (t instanceof HTMLElement && t.tagName === "SUMMARY"))) d({ type: "answer", id: cur.id, opt: picks[cur.id] }) }
+      else if (opt) setPicks((p) => ({ ...p, [cur.id]: opt.key }))
     }
     window.addEventListener("keydown", key)
     return () => window.removeEventListener("keydown", key)
-  }, [cur, pending, d])
+  }, [cur, pending, picks, d])
 
   const empty = (
     <div className="grid h-full place-items-center px-8 max-shell:py-12">
@@ -103,7 +105,7 @@ export function Inbox() {
           <Button variant="ghost" className="mt-2 ml-2 gap-1.5" onClick={() => setOpen(null)}><ArrowLeft className="size-3.5" aria-hidden />Caixa de decisões</Button>
         )}
         {cur ? (
-          <RequestCard key={cur.id} r={cur} />
+          <RequestCard key={cur.id} r={cur} ctl={{ picked: picks[cur.id], onPick: (key) => setPicks((p) => ({ ...p, [cur.id]: key })) }} />
         ) : (
           empty
         )}

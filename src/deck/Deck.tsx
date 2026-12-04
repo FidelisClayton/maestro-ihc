@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from "react"
 import { Evolution } from "./Evolution"
 import { AppTour } from "./AppTour"
 import { FlowLeft, FlowRight } from "./Flows"
-import { ACTS, REGIONS, STEPS, type Step } from "./steps"
-import { Slide, type SlideId } from "./Slides"
+import { ACTS, CLOSE_K, REGIONS, STEPS, type Step } from "./steps"
+import { Harness, Slide, TDAH, type SlideId } from "./Slides"
 import { FreshCtx, Glyph, Layer, finishers } from "./ui"
 
 const N = STEPS.length
+const APP0 = STEPS.findIndex((x) => x.scene === "app")
 const read = () => Math.min(N - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1))
 
 type Geo = { x: number; y: number; w: number; h: number; show: boolean }
@@ -14,12 +15,13 @@ const hidden: Geo = { x: 400, y: 220, w: 800, h: 600, show: false }
 
 function geo(s: Step): { a: Geo; b: Geo; bar: boolean } {
   if (s.scene === "evo") return { a: { x: 120, y: 190, w: 1360, h: 690, show: true }, b: hidden, bar: true }
+  if (s.scene === "harness") return { a: { x: 240, y: 170, w: 1120, h: 700, show: true }, b: hidden, bar: true }
   if (s.scene === "app") {
-    const full = s.region === "full"
+    const full = !!REGIONS[s.region!]?.full
     return { a: full ? { x: 240, y: 170, w: 1120, h: 700, show: true } : { x: 40, y: 170, w: 960, h: 700, show: true }, b: hidden, bar: false }
   }
   if (s.scene === "flow") {
-    const both = s.flow === 1 ? s.k! >= 2 : s.k! >= 1
+    const both = !!s.both
     return {
       a: both ? { x: 40, y: 190, w: 740, h: 690, show: true } : { x: 300, y: 190, w: 1000, h: 690, show: true },
       b: both ? { x: 820, y: 190, w: 740, h: 690, show: true } : { x: 1100, y: 190, w: 740, h: 690, show: false },
@@ -36,6 +38,11 @@ function Caption({ s }: { s: Step }) {
   const cur = useRef(s)
   useEffect(() => {
     if (cur.current === s) return
+    const same = cur.current.era === s.era && cur.current.title === s.title
+    if (same) {
+      cur.current = s
+      return
+    }
     setPrev(cur.current)
     cur.current = s
     const t = setTimeout(() => setPrev(null), 500)
@@ -86,23 +93,36 @@ export function Deck() {
       else return
       e.preventDefault()
     }
+    // Right click goes back, like a presentation clicker; the browser menu is suppressed.
+    const onMenu = (e: MouseEvent) => {
+      e.preventDefault()
+      prev()
+    }
     addEventListener("keydown", onKey)
-    return () => removeEventListener("keydown", onKey)
+    addEventListener("contextmenu", onMenu)
+    return () => {
+      removeEventListener("keydown", onKey)
+      removeEventListener("contextmenu", onMenu)
+    }
   }, [])
 
   const g = geo(s)
   const actStart = STEPS.findIndex((x) => x.act === s.act)
   const [appLoaded, setAppLoaded] = useState(false)
   useEffect(() => {
-    if (st.i >= 8) setAppLoaded(true)
+    if (st.i >= APP0 - 2) setAppLoaded(true)
   }, [st.i])
   const region = s.scene === "app" ? s.region! : null
-  const info = region && region !== "full" ? REGIONS[region] : null
+  const info = region && !REGIONS[region]?.full ? REGIONS[region] : null
   const size: [number, number] = [g.a.w, g.a.h]
   const flow = s.scene === "flow"
   const lastSlide = useRef<SlideId>("persona")
-  if (s.slide) lastSlide.current = s.slide
-  const winTitle = s.scene === "evo" ? ["session.ts", "session.ts", "session.ts", "session.ts · chat", "3 arquivos · chat", "agente", "agentes", "agentes"][s.p!] : flow ? "Harness comum · chat" : ""
+  const lastK = useRef(0)
+  if (s.slide) {
+    lastSlide.current = s.slide
+    lastK.current = s.k ?? 0
+  }
+  const winTitle = s.scene === "evo" ? ["session.py", "session.py", "session.py", s.k ? "session.py · chat" : "session.py", "3 arquivos · chat", "agente", "agentes", "agentes"][s.p!] : s.scene === "harness" ? "Harness · tarefas" : flow ? "Harness tradicional" : ""
 
   return (
     <FreshCtx.Provider value={st.fresh}>
@@ -127,8 +147,9 @@ export function Deck() {
           <div className="win" data-show={g.a.show} data-bar={g.bar} style={style(g.a)}>
             <div className="bar"><i /><i /><i /><span>{winTitle}</span></div>
             <div className="body">
-              <Layer on={s.scene === "evo"}><Evolution p={s.p ?? 7} /></Layer>
+              <Layer on={s.scene === "evo"}><Evolution p={s.p ?? 7} k={s.k ?? (s.p === undefined ? 3 : 0)} /></Layer>
               {appLoaded && <AppTour region={region} size={size} on={s.scene === "app"} />}
+              <Layer on={s.scene === "harness"}><Harness k={s.k ?? 0} /></Layer>
               <Layer on={flow}><FlowLeft flow={s.flow ?? 0} k={s.k ?? 0} /></Layer>
             </div>
           </div>
@@ -147,11 +168,22 @@ export function Deck() {
                     <p>{t}</p>
                   </section>
                 ))}
+                {info.lim && (
+                  <section style={{ ["--i" as string]: 4 }}>
+                    <h4>Limitação do TDAH</h4>
+                    <div className="chips lim">
+                      {info.lim.map((i) => {
+                        const [Ico, name] = TDAH[i]
+                        return <span key={name}><Ico size={15} strokeWidth={1.7} />{name}</span>
+                      })}
+                    </div>
+                  </section>
+                )}
               </>
             )}
           </div>
 
-          <Layer on={s.scene === "slide"}><Slide id={lastSlide.current} key={lastSlide.current} /></Layer>
+          <Layer on={s.scene === "slide"}><Slide id={lastSlide.current} k={lastK.current} key={lastSlide.current} /></Layer>
 
           <Layer on={s.scene === "close"} className="close">
             <h1>A interface diz o estado.</h1>
@@ -160,11 +192,11 @@ export function Deck() {
                 ["Planejar sem ser interrompido", "As perguntas esperam em lote até Pedro chamar."],
                 ["Decidir uma vez", "Pedidos iguais viram um cartão, com recomendada e registro."],
                 ["Entregar o que começou", "O limite de 3 tarefas ativas e o “Você parou aqui” levam cada uma até o fim."],
-              ].map(([t, d]) => (
-                <li key={t}><Glyph s="done" size={12} /><b>{t}</b><span>{d}</span></li>
+              ].map(([t, d], i) => (
+                <li key={t} className="rv" data-off={(s.k ?? CLOSE_K) < i + 1} style={{ ["--i" as string]: 0 }}><Glyph s="done" size={12} /><b>{t}</b><span>{d}</span></li>
               ))}
             </ul>
-            <a href="./index.html" onClick={(e) => e.stopPropagation()}>Abrir o protótipo</a>
+            <a className="rv" data-off={(s.k ?? CLOSE_K) < 3} href="./index.html" onClick={(e) => e.stopPropagation()}>Abrir o protótipo</a>
           </Layer>
         </div>
       </div>

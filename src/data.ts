@@ -63,7 +63,9 @@ export const COMMENTS = [
 ]
 
 /** `reason` goes in the decision record; `effect` is what the choice makes the agents do. */
-export type Option = { key: string; hint: string; label: string; rec?: boolean; reason: string; effect: string; after: string }
+export type Option = { key: string; hint: string; label: string; rec?: boolean; reason: string; effect: string; after: string; /** What the choice changes, one row per fact. */ facts?: [string, string][]; /** Mini thumbnail of how the option looks. */ preview?: "recharts" | "visx" }
+/** Everything Pedro needs to decide without opening anything else. */
+export type Ctx = { building: string; waiting: string; undo: string; related: string[]; why: string }
 export type Request = {
   id: string
   taskId: string
@@ -78,6 +80,7 @@ export type Request = {
   kind?: string
   time?: string
   artifact: "chart" | "pkg" | "comment"
+  ctx: Ctx
   options: Option[]
 }
 export type DecisionRecord = { decision: string; question: string; reason: string; who: string; time: string; taskId: string }
@@ -88,9 +91,16 @@ export const REQUESTS: Request[] = [
     context: "O Agente 1 montava os gráficos da tela e precisa fixar a biblioteca antes de seguir.",
     merged: "Agente 1 e Agente 3 pediram a mesma coisa · juntei em uma decisão",
     artifact: "chart",
+    ctx: {
+      building: "Tela de relatórios · gráficos mensal e por região, exportados para o financeiro",
+      waiting: "Agente 1 e Agente 3 · parados há 17 min. Depois da resposta montam os dois gráficos.",
+      undo: "Trocar depois custa ~2 h de retrabalho: os dois gráficos são refeitos.",
+      related: ["Ícones: Lucide · 09:40", "Paleta dos gráficos existentes · TASK-455"],
+      why: "Menos código e já usada no projeto; Visx só compensa com gráficos fora do padrão.",
+    },
     options: [
-      { key: "1", hint: "1", label: "Recharts", rec: true, reason: "Menos código, já usada no projeto", effect: "Agente 1 e Agente 3 seguem com Recharts, que já está no projeto", after: "gráficos com Recharts" },
-      { key: "2", hint: "2", label: "Visx", reason: "Mais flexível, escolhida por Pedro", effect: "Agente 1 e Agente 3 refazem a base com Visx e escrevem mais código", after: "gráficos com Visx" },
+      { key: "1", hint: "1", label: "Recharts", rec: true, reason: "Menos código, já usada no projeto", effect: "Agente 1 e Agente 3 seguem com Recharts, que já está no projeto", after: "gráficos com Recharts", preview: "recharts", facts: [["Código e tempo", "~40 linhas por gráfico · ~1 h"], ["Bundle", "~95 kB"], ["Consistência", "Já usada na tela de Vendas"], ["Acessibilidade", "Camada de teclado e leitor de tela pronta"], ["Manutenção", "API estável, muitos exemplos"]] },
+      { key: "2", hint: "2", label: "Visx", reason: "Mais flexível, escolhida por Pedro", effect: "Agente 1 e Agente 3 refazem a base com Visx e escrevem mais código", after: "gráficos com Visx", preview: "visx", facts: [["Código e tempo", "~120 linhas por gráfico · ~3 h"], ["Bundle", "~30 kB, só os módulos usados"], ["Consistência", "Nenhuma tela usa"], ["Acessibilidade", "Rótulos e foco feitos à mão"], ["Manutenção", "Mais peças para manter"]] },
     ],
   },
   {
@@ -98,9 +108,16 @@ export const REQUESTS: Request[] = [
     context: "O Agente 4 rodava os testes e precisa formatar datas no eixo dos gráficos.",
     note: "Fora da política: dependência nova pede você",
     artifact: "pkg",
+    ctx: {
+      building: "Tela de relatórios · datas dos eixos dos gráficos e da tabela, nos testes do Agente 4",
+      waiting: "Agente 4 · parado há 8 min. Depois da resposta termina os testes de formatação.",
+      undo: "Reversível em ~20 min: remover o pacote e trocar as chamadas.",
+      related: ["Ícones: Lucide · 09:40", "Biblioteca de gráficos · pendente na Caixa"],
+      why: "Já é dependência indireta e tem licença MIT, então não traz risco novo.",
+    },
     options: [
-      { key: "a", hint: "A", label: "Autorizar", rec: true, reason: "Já é dependência indireta, licença MIT", effect: "Agente 4 formata as datas com date-fns (~20 kB)", after: "testes com date-fns" },
-      { key: "n", hint: "N", label: "Negar", reason: "Dependência nova fora da política", effect: "Agente 4 formata as datas sem a biblioteca, com função própria", after: "testes sem date-fns" },
+      { key: "a", hint: "A", label: "Autorizar", rec: true, reason: "Já é dependência indireta, licença MIT", effect: "Agente 4 formata as datas com date-fns (~20 kB)", after: "testes com date-fns", facts: [["Código e tempo", "Um import por tela · ~10 min"], ["Bundle", "+20 kB"], ["Consistência", "Mesmo formato de data em toda a tela"], ["Manutenção", "Pacote mantido pela comunidade"]] },
+      { key: "n", hint: "N", label: "Negar", reason: "Dependência nova fora da política", effect: "Agente 4 formata as datas sem a biblioteca, com função própria", after: "testes sem date-fns", facts: [["Código e tempo", "Função própria de ~25 linhas e testes · ~40 min"], ["Bundle", "+0 kB"], ["Consistência", "Formato só vale onde a função for usada"], ["Manutenção", "O time mantém fusos e locais"]] },
     ],
   },
 ]
@@ -109,9 +126,16 @@ REQUESTS.push({
   id: "csv", taskId: "rel", agent: 4, kind: "comentário de colega", time: "16:50", title: "Marina pergunta: o CSV precisa de teste de arquivo vazio?", from: "Marina (colega)", ago: 4,
   context: "Marina comentou no PR #518. O plano não diz se o CSV vazio é requisito, então a resposta é sua.",
   artifact: "comment",
+  ctx: {
+    building: "Exportação CSV da tabela de vendas · PR #518 em revisão",
+    waiting: "Agente 4 · parado há 4 min no comentário. Marina espera a resposta no PR #518.",
+    undo: "Reversível: o teste entra ou sai quando quiser; a resposta já enviada a Marina fica no PR.",
+    related: ["CSV entra nesta entrega (D2) · 09:33", "Critério de pronto: exportação CSV"],
+    why: "O critério de pronto já inclui o estado vazio do CSV.",
+  },
   options: [
-    { key: "1", hint: "1", label: "Sim, adicionar teste", rec: true, reason: "Critério de pronto inclui estado vazio", effect: "Agente 4 escreve o teste de CSV vazio e depois responde no PR", after: "teste de CSV vazio" },
-    { key: "2", hint: "2", label: "Responder que fica para depois", reason: "CSV vazio fica para depois", effect: "Agente 4 só responde no PR que o CSV vazio fica para depois", after: "resposta no PR" },
+    { key: "1", hint: "1", label: "Sim, adicionar teste", rec: true, reason: "Critério de pronto inclui estado vazio", effect: "Agente 4 escreve o teste de CSV vazio e depois responde no PR", after: "teste de CSV vazio", facts: [["Código e tempo", "~15 linhas de teste · ~20 min"], ["PR", "Marina recebe o teste e a resposta juntos"], ["Risco", "CSV vazio coberto"]] },
+    { key: "2", hint: "2", label: "Responder que fica para depois", reason: "CSV vazio fica para depois", effect: "Agente 4 só responde no PR que o CSV vazio fica para depois", after: "resposta no PR", facts: [["Código e tempo", "Nenhum · responde na hora"], ["PR", "Marina pode insistir e reabrir o comentário"], ["Risco", "CSV vazio sem cobertura"]] },
   ],
 })
 
@@ -257,39 +281,43 @@ SCENES.push(
 )
 
 // ---- Planning (HTA task 1) ----
-export type PlanOption = { key: string; label: string; rec?: boolean; reason: string; effect: string }
-export type PlanQuestion = { id: string; title: string; options: PlanOption[]; talk: string; time: string }
+export type PlanOption = { key: string; label: string; rec?: boolean; reason: string; effect: string; facts?: [string, string][] }
+export type PlanQuestion = { id: string; title: string; options: PlanOption[]; talk: string; time: string; ctx: Ctx }
 
 export const PLAN_QUESTIONS: PlanQuestion[] = [
   {
     id: "D1", title: "Quais gráficos entram?", time: "09:31",
+    ctx: { building: "Tela de relatórios · quais gráficos o financeiro vê", waiting: "Planejador · fecha o escopo. Agente 1 e Agente 3 só começam depois do plano aprovado.", undo: "Reversível até aprovar o plano; depois custa ~1 h por gráfico a mais ou a menos.", related: ["Biblioteca de gráficos (D5) · aberta", "Quantos agentes (D4) depende desta escolha"], why: "Cobre exatamente o pedido do time, sem agregação nova." },
     talk: "O time pediu a visão mensal e a por região. Por produto exigiria uma agregação nova nos dados.",
     options: [
-      { key: "1", label: "Mensal + por região", rec: true, reason: "Cobre o pedido do time", effect: "Agente 3 monta o gráfico por região junto com o mensal" },
-      { key: "2", label: "Só mensal", reason: "Entrega menor e mais rápida", effect: "O gráfico por região sai desta entrega e o Agente 3 fica livre" },
-      { key: "3", label: "Mensal, região e produto", reason: "Mais completo, exige agregação nova", effect: "Os agentes escrevem uma agregação nova por produto antes do gráfico" },
+      { key: "1", label: "Mensal + por região", rec: true, reason: "Cobre o pedido do time", effect: "Agente 3 monta o gráfico por região junto com o mensal", facts: [["Tempo", "~3 h no total"], ["Dados", "Duas consultas que já existem"], ["Fica fora", "Gráfico por produto"]] },
+      { key: "2", label: "Só mensal", reason: "Entrega menor e mais rápida", effect: "O gráfico por região sai desta entrega e o Agente 3 fica livre", facts: [["Tempo", "~2 h no total"], ["Dados", "Uma consulta"], ["Fica fora", "Gráfico por região, pedido do time"]] },
+      { key: "3", label: "Mensal, região e produto", reason: "Mais completo, exige agregação nova", effect: "Os agentes escrevem uma agregação nova por produto antes do gráfico", facts: [["Tempo", "~5 h no total"], ["Dados", "Agregação nova por produto"], ["Fica fora", "Nada dos gráficos pedidos"]] },
     ],
   },
   {
     id: "D2", title: "Exportação CSV entra nesta entrega?", time: "09:33",
+    ctx: { building: "Tela de relatórios · exportar a tabela de vendas em CSV para o financeiro", waiting: "Planejador · fecha o escopo. Agente 2 começa a tabela sem saber se ela exporta.", undo: "Adicionar o CSV depois custa ~1 h; tirar agora não custa nada.", related: ["Quais gráficos (D1) · 09:31", "Critério de pronto: exportação CSV"], why: "O financeiro pediu de forma explícita e ela só depende da tabela." },
     talk: "O financeiro pediu a exportação de forma explícita. Ela só depende da tabela.",
     options: [
-      { key: "1", label: "Sim", rec: true, reason: "Pedido explícito do financeiro", effect: "Agente 2 entrega o CSV junto da tabela e os testes da tabela dobram" },
-      { key: "2", label: "Fica para depois", reason: "Tira trabalho e testes desta entrega", effect: "O CSV sai do escopo, dos testes e do critério de pronto" },
+      { key: "1", label: "Sim", rec: true, reason: "Pedido explícito do financeiro", effect: "Agente 2 entrega o CSV junto da tabela e os testes da tabela dobram", facts: [["Tempo", "+1 h do Agente 2"], ["Testes", "Os da tabela dobram"], ["Critério", "CSV entra no critério de pronto"]] },
+      { key: "2", label: "Fica para depois", reason: "Tira trabalho e testes desta entrega", effect: "O CSV sai do escopo, dos testes e do critério de pronto", facts: [["Tempo", "−1 h do Agente 2"], ["Testes", "Sem testes de CSV"], ["Critério", "CSV sai e vai para Fora do escopo"]] },
     ],
   },
   {
     id: "D3", title: "Biblioteca de ícones", time: "09:40",
+    ctx: { building: "Tela de relatórios · ícones da tabela, dos filtros e dos botões", waiting: "Planejador · fecha o escopo. Agente 2 usa os ícones na tabela.", undo: "Trocar depois custa ~30 min: só os imports mudam.", related: ["Ícones: Lucide · 09:40 (Registro)", "Paleta dos gráficos existentes · TASK-455"], why: "Já usada no projeto e sem candidata melhor." },
     talk: "O projeto já usa Lucide em outras telas. Não há outra candidata.",
-    options: [{ key: "1", label: "Lucide", rec: true, reason: "Já usada no projeto", effect: "Os ícones seguem iguais aos das outras telas" }],
+    options: [{ key: "1", label: "Lucide", rec: true, reason: "Já usada no projeto", effect: "Os ícones seguem iguais aos das outras telas", facts: [["Código e tempo", "Nenhum, já instalada"], ["Bundle", "+0 kB, já está no projeto"], ["Consistência", "Iguais às outras telas"]] }],
   },
   {
     id: "D4", title: "Quantos agentes em paralelo?", time: "09:42",
+    ctx: { building: "Tela de relatórios · 5 partes a distribuir entre os agentes", waiting: "Planejador · só dispara os agentes depois do plano aprovado.", undo: "Dá para mudar durante a execução: agentes entram e saem sem perder trabalho.", related: ["Quais gráficos (D1) e CSV (D2) mudam o número de partes"], why: "Uma parte por agente, sem fila; mais agentes só criam espera." },
     talk: "Há 5 partes, duas delas dependem da tabela. Mais de 4 agentes passam a esperar uns pelos outros.",
     options: [
-      { key: "1", label: "4 agentes", rec: true, reason: "Uma parte por agente, sem fila", effect: "Cada parte começa agora, sem agente esperando outro" },
-      { key: "2", label: "2 agentes", reason: "Mais devagar, menos interrupções", effect: "As partes esperam a vez e chegam menos pedidos à Caixa" },
-      { key: "3", label: "6 agentes", reason: "Mais rápido, mais pedidos para você", effect: "Todas as partes andam juntas e chegam mais pedidos à Caixa" },
+      { key: "1", label: "4 agentes", rec: true, reason: "Uma parte por agente, sem fila", effect: "Cada parte começa agora, sem agente esperando outro", facts: [["Tempo", "~4 h até o fim"], ["Fila", "Nenhum agente espera outro"], ["Caixa", "Poucos pedidos"]] },
+      { key: "2", label: "2 agentes", reason: "Mais devagar, menos interrupções", effect: "As partes esperam a vez e chegam menos pedidos à Caixa", facts: [["Tempo", "~7 h até o fim"], ["Fila", "Duas partes esperam a tabela"], ["Caixa", "Menos interrupções"]] },
+      { key: "3", label: "6 agentes", reason: "Mais rápido, mais pedidos para você", effect: "Todas as partes andam juntas e chegam mais pedidos à Caixa", facts: [["Tempo", "~3,5 h até o fim"], ["Fila", "Dois agentes esperam a tabela, parados"], ["Caixa", "Mais pedidos para você"]] },
     ],
   },
 ]

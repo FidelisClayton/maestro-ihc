@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { ChevronRight, FileText } from "lucide-react"
 import { Button } from "~/components/ui/button"
+import { Context, Options } from "./Decision"
 import { cn } from "~/lib/utils"
 import { PARTES, PLANNER_MODEL, PLAN_D5, PLAN_QUESTIONS, REOPEN_TIME, REVIEWER_ARGUMENT, type PlanQuestion } from "./data"
 import { agentsFor, chipFor, choice, criteria, planText, when, type Chip } from "./planModel"
@@ -24,8 +25,7 @@ function ChipView({ chip, d5 }: { chip: Chip; d5?: boolean }) {
 function QCard({ q, plan, focus, one }: { q: PlanQuestion; plan: Plan; focus: boolean; one: boolean }) {
   const { d } = useStore()
   const reopened = q.id === "D2" && plan.reopen === "open"
-  const picked = plan.picks[q.id] ?? (reopened ? plan.answers.D2 : q.options.find((o) => o.rec)!.key)
-  const sel = q.options.find((o) => o.key === picked)!
+  const picked = plan.picks[q.id]
   const before = choice(plan, q.id).opt
   return (
     <article
@@ -45,27 +45,17 @@ function QCard({ q, plan, focus, one }: { q: PlanQuestion; plan: Plan; focus: bo
         </div>
       )}
       {one && !reopened && <p className="text-fg-2">{q.talk}</p>}
-      <div role="group" aria-label="Opções" className="flex flex-col gap-1.5">
-        {q.options.map((o) => (
-          <Button
-            key={o.key}
-            variant={o.key === picked ? "primary" : "outline"}
-            aria-pressed={o.key === picked}
-            aria-keyshortcuts={o.key}
-            className="h-8 justify-start gap-2.5 px-2.5"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => d({ type: "plan", a: "pick", id: q.id, key: o.key })}
-          >
-            <kbd>{o.key}</kbd>
-            {o.label}
-            {reopened ? o.key === plan.answers.D2 && <span className="ml-auto text-xs font-normal opacity-75">Decisão atual</span> : o.rec && <span className="ml-auto text-xs font-normal opacity-75">Recomendada</span>}
-          </Button>
-        ))}
+      <Context ctx={q.ctx} rec={reopened ? undefined : q.options.find((o) => o.rec)?.label} />
+      <div onClick={(e) => e.stopPropagation()}>
+        <Options
+          opts={reopened ? q.options.map((o) => ({ ...o, rec: false })) : q.options}
+          picked={picked}
+          current={reopened ? plan.answers.D2 : undefined}
+          confirmLabel={reopened ? "Confirmar decisão:" : "Confirmar"}
+          onPick={(key) => d({ type: "plan", a: "pick", id: q.id, key })}
+          onConfirm={() => d({ type: "plan", a: "answer", id: q.id })}
+        />
       </div>
-      <p className="text-xs text-fg-2">{sel.effect}</p>
-      <Button variant="outline" className="h-7 gap-2 self-start px-2.5" onClick={(e) => { e.stopPropagation(); d({ type: "plan", a: "answer", id: q.id }) }}>
-        {reopened ? "Confirmar decisão" : "Confirmar"} <kbd>Enter</kbd>
-      </Button>
     </article>
   )
 }
@@ -121,7 +111,7 @@ function Deck({ plan, mobile }: { plan: Plan; mobile?: boolean }) {
       <p className="kbd-hint flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-4 py-2.5 text-xs text-fg-3">
         <span className="inline-flex items-center gap-1.5"><kbd>J</kbd><kbd>K</kbd> mover</span>
         <span className="inline-flex items-center gap-1.5"><kbd>1</kbd>–<kbd>3</kbd> escolher</span>
-        <span className="inline-flex items-center gap-1.5"><kbd>Enter</kbd> confirmar</span>
+        <span className="inline-flex items-center gap-1.5"><kbd>Enter</kbd> confirmar a escolha</span>
       </p>
     </section>
   )
@@ -286,12 +276,12 @@ export function Planning() {
       }
       const q = PLAN_QUESTIONS.find((x) => x.id === cur)!
       // Enter on a focused button activates that button natively.
-      if (k === "enter" && !(e.target instanceof HTMLButtonElement && e.target.closest("[data-planning]"))) { e.preventDefault(); d({ type: "plan", a: "answer", id: cur }) }
+      if (k === "enter") { if (plan.picks[cur] && !(e.target instanceof HTMLButtonElement && e.target.closest("[data-planning]"))) { e.preventDefault(); d({ type: "plan", a: "answer", id: cur }) } }
       else if (q.options.some((o) => o.key === k)) d({ type: "plan", a: "pick", id: cur, key: k })
     }
     window.addEventListener("keydown", key)
     return () => window.removeEventListener("keydown", key)
-  }, [plan.confirm, pend.join(), cur, d]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [plan.confirm, pend.join(), cur, plan.picks, d]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const m = useMobile()
   const [seg, setSeg] = useState<"perguntas" | "plano">("perguntas")
