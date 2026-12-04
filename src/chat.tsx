@@ -10,7 +10,7 @@ import { fmtSec, hasOrq, orqNodes, WORK, type DNode, type Tool } from "./orq"
 import { agentsFor, choice, criteria, effectivePlan, planText } from "./planModel"
 import { BeforeAfter, Block, ChartBlock, CodeBlock, Graph, Sequence } from "./artifacts"
 import { DiffStat, PendingGlyph, Segments, StatusGlyph } from "./parts"
-import { useStore } from "./store"
+import { pendingQ, useStore } from "./store"
 import { DECISION, THREAD, type Msg, type Part, type StepState, type Who } from "./thread"
 
 
@@ -221,7 +221,9 @@ function PlanItem({ item }: { item: string }) {
     if (plan.reopen === "done") return <Answered verb="confirmou" choice={opt.label} title={`${q.id} · ${q.title}`} reason="reconfirmada depois do revisor" time={REOPEN_DONE_TIME} />
     return <PlanCard q={q} reopened={{ label: opt.label, key: opt.key }} />
   }
-  return answered ? <Answered choice={opt.label} title={`${q.id} · ${q.title}`} reason={opt.reason} time={q.time} /> : <PlanCard q={q} />
+  if (answered) return <Answered choice={opt.label} title={`${q.id} · ${q.title}`} reason={opt.reason} time={q.time} />
+  // One question at a time: the next one shows only after the one before is decided.
+  return pendingQ(plan)[0] === q.id ? <PlanCard q={q} /> : null
 }
 
 function Part({ part, m }: { part: Part; m: Msg }) {

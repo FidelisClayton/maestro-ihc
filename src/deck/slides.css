@@ -116,3 +116,47 @@
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend .pt { position: static; inline-size: 10px; block-size: 10px; }
 .elab.two { inline-size: 136px; white-space: nowrap; }
+
+/* UML: lanes slide in on the first press (a reload or ← shows them settled); each node follows the edge that reaches it */
+@keyframes lane-in { from { opacity: 0; } }
+.uml .lanein { animation: lane-in 400ms var(--ease-out) calc(var(--i) * 90ms) both; }
+.uml .lanein[data-still="true"] { animation: none; }
+.uml .node[data-off="false"] { transition-delay: 380ms; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lane-in { from { opacity: 0; translate: -24px 0; } }
+}
+
+/* arquitetura: the focus block lights up while it holds the queue */
+.queue { transition: border-color 300ms var(--ease-out), background-color 300ms var(--ease-out), color 300ms var(--ease-out); }
+.queue[data-hold="true"] { border-style: solid; border-color: var(--accent-ink); background: var(--accent-wash); color: var(--accent-ink); transition-delay: 900ms; }
+.anode { transition-delay: calc(var(--i, 0) * 45ms); }
+
+/* parede de texto: um chat tradicional com uma resposta longa demais */
+.wall { position: relative; inline-size: 1180px; margin-inline: auto; align-self: flex-start; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); overflow: clip; }
+.wbar { display: flex; align-items: center; gap: 7px; block-size: 36px; padding-inline: 14px; background: var(--sidebar); border-block-end: 1px solid var(--line); }
+.wbar i { inline-size: 11px; block-size: 11px; border-radius: 50%; background: var(--line-strong); }
+.wbar span { margin-inline-start: 10px; font-size: 15px; color: var(--fg-3); }
+.wbody { position: relative; overflow: clip; }
+.wtrack { position: absolute; inset-inline: 0; inset-block-start: 0; padding-inline: 64px 56px; will-change: transform; }
+.wtext { padding-block: 24px 40px; font-size: 18px; line-height: 1.55; color: var(--fg); }
+.wtext[data-live="true"] { mask-image: linear-gradient(to bottom, #000 calc(var(--r) - 72px), transparent var(--r)); }
+.wtext > * + * { margin-block-start: 14px; }
+.wtext h4 { margin-block-start: 26px; font-size: 22px; font-weight: 600; }
+.wtext ul { padding-inline-start: 26px; display: grid; gap: 6px; }
+.wu { margin-inline-start: auto; max-inline-size: 640px; padding: 10px 16px; border-radius: 14px; background: var(--selected); }
+.wtext pre { margin-block-end: 0; padding: 14px 18px; border-radius: 8px; background: var(--window); box-shadow: 0 0 0 1px var(--line); font: 15px/1.5 var(--mono); white-space: pre; overflow: clip; }
+.wtext pre.wlog { color: var(--fg-2); background: var(--sidebar); }
+.wveil { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: color-mix(in oklch, var(--surface) 62%, transparent); backdrop-filter: blur(3px); transition: opacity 500ms var(--ease-out); }
+.wveil[data-on="true"] { opacity: 1; }
+.wscroll { position: absolute; inset-block: 12px; inset-inline-end: 12px; inline-size: 8px; border-radius: 4px; background: var(--line); }
+.wscroll i { display: block; inline-size: 8px; border-radius: 4px; background: var(--line-strong); transition: background-color 300ms var(--ease-out); }
+.wscroll[data-lost="true"] i { background: var(--accent-ink); }
+.wcall { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 12px; background: var(--popover); box-shadow: 0 0 0 1.5px var(--accent-ink), var(--shadow-pop); font-size: 26px; font-weight: 600; color: var(--fg); }
+.wcall svg { color: var(--accent-ink); }
+.wcount { position: absolute; z-index: 3; inset-inline: 0; inset-block-end: 22px; inline-size: max-content; margin-inline: auto; display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 999px; background: var(--popover); box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-pop); font-size: 28px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.wcount b { font-weight: 600; color: var(--fg); }
+
+/* persona: difficulties as tinted badges, two hue families */
+.traits span { gap: 8px; padding: 6px 14px 6px 11px; font-weight: 500; box-shadow: none; background: var(--accent-wash); color: var(--accent-ink); transition-delay: calc(var(--i) * 45ms); }
+.traits span[data-tone="violet"] { background: color-mix(in oklch, var(--c3) 14%, transparent); color: color-mix(in oklch, var(--c3) 70%, var(--fg)); }
+.traits span[data-off="true"] { transition-delay: 0s; }

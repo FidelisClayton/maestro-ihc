@@ -42,8 +42,12 @@ function rng(seed: number) {
   }
 }
 
-/** Human typing schedule: time (ms) at which each character appears. Pauses at newlines, punctuation and now and then; indentation is fast. */
-export function script(text: string, start = 0, cps = 32): Ty {
+/** Human typing schedule: time (ms) at which each character appears. Short pauses at newlines only; indentation is fast. */
+/** Typing speed knobs: characters per second for code, and for what the user types into a chat. */
+export const CODE_CPS = 80
+export const CHAT_CPS = 45
+
+export function script(text: string, start = 0, cps = CODE_CPS): Ty {
   const r = rng(text.length * 31 + 7)
   const base = 1000 / cps
   let t = start
@@ -53,15 +57,13 @@ export function script(text: string, start = 0, cps = 32): Ty {
     const c = text[i]
     let d: number
     if (c === "\n") {
-      d = base + 120 + r() * 140
+      d = base + 70 + r() * 90
       lead = true
     } else if (c === " " && lead) d = 14
     else {
       lead = false
       d = base * (0.65 + r() * 0.7)
       if (c === " ") d *= 0.7
-      if (i && ",:(.".includes(text[i - 1])) d += 40 + r() * 90
-      if (r() < 0.04) d += 160 + r() * 160
     }
     t += d
     at.push(t)

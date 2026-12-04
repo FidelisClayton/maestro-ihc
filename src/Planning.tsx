@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react"
-import { ChevronRight, FileText } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { Check, ChevronRight, FileText } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { Context, Options } from "./Decision"
 import { cn } from "~/lib/utils"
@@ -22,18 +22,16 @@ function ChipView({ chip, d5 }: { chip: Chip; d5?: boolean }) {
   )
 }
 
-function QCard({ q, plan, focus, one }: { q: PlanQuestion; plan: Plan; focus: boolean; one: boolean }) {
+/** Last input was the keyboard: the next card swaps in without sliding. */
+let viaKey = false
+
+function QCard({ q, plan, slide }: { q: PlanQuestion; plan: Plan; slide: boolean }) {
   const { d } = useStore()
   const reopened = q.id === "D2" && plan.reopen === "open"
   const picked = plan.picks[q.id]
   const before = choice(plan, q.id).opt
   return (
-    <article
-      aria-labelledby={`q-${q.id}`}
-      aria-current={focus ? "true" : undefined}
-      onClick={() => d({ type: "plan", a: "sel", id: q.id })}
-      className={cn("flex flex-col gap-2.5 rounded-xl px-3.5 py-3 ring-1", focus ? "bg-accent-wash ring-accent/40" : "ring-line", reopened && "ring-amber/40")}
-    >
+    <article aria-labelledby={`q-${q.id}`} className={cn("flex flex-col gap-2.5 rounded-xl px-3.5 py-3 ring-1", reopened ? "ring-amber/40" : "bg-accent-wash ring-accent/40", slide && "q-in")}>
       <div className="flex items-start gap-2">
         <h3 id={`q-${q.id}`} className="flex-1 text-[13px] font-semibold"><span className="mr-1.5 font-mono text-xs font-normal text-fg-3">{q.id}</span>{q.title}</h3>
         {reopened && <ChipView chip="reaberta" />}
@@ -44,51 +42,65 @@ function QCard({ q, plan, focus, one }: { q: PlanQuestion; plan: Plan; focus: bo
           <p className="text-amber-ink">{REVIEWER_ARGUMENT}</p>
         </div>
       )}
-      {one && !reopened && <p className="text-fg-2">{q.talk}</p>}
+      {!reopened && <p className="text-fg-2">{q.talk}</p>}
       <Context ctx={q.ctx} rec={reopened ? undefined : q.options.find((o) => o.rec)?.label} />
-      <div onClick={(e) => e.stopPropagation()}>
-        <Options
-          opts={reopened ? q.options.map((o) => ({ ...o, rec: false })) : q.options}
-          picked={picked}
-          current={reopened ? plan.answers.D2 : undefined}
-          confirmLabel={reopened ? "Confirmar decisão:" : "Confirmar"}
-          onPick={(key) => d({ type: "plan", a: "pick", id: q.id, key })}
-          onConfirm={() => d({ type: "plan", a: "answer", id: q.id })}
-        />
-      </div>
+      <Options
+        opts={reopened ? q.options.map((o) => ({ ...o, rec: false })) : q.options}
+        picked={picked}
+        current={reopened ? plan.answers.D2 : undefined}
+        confirmLabel={reopened ? "Confirmar decisão:" : "Confirmar"}
+        onPick={(key) => d({ type: "plan", a: "pick", id: q.id, key })}
+        onConfirm={() => d({ type: "plan", a: "answer", id: q.id })}
+      />
     </article>
   )
 }
 
+/** One dot per question: done (check), current (filled ring) or waiting (empty ring). Shape and text, never color alone. */
+function Steps({ plan, cur }: { plan: Plan; cur?: string }) {
+  return (
+    <ol className="m-0 flex list-none items-center gap-1.5 p-0">
+      {PLAN_QUESTIONS.map((q) => {
+        const done = !!plan.answers[q.id] && q.id !== cur
+        return (
+          <li key={q.id} aria-current={q.id === cur ? "step" : undefined} className="flex items-center gap-1.5">
+            <span
+              className={cn("grid size-5 place-items-center rounded-full text-xs ring-1", done ? "bg-fg text-surface ring-fg" : q.id === cur ? "bg-accent-wash text-accent-ink ring-accent" : "text-fg-3 ring-line-strong")}
+            >
+              {done ? <Check className="size-3" strokeWidth={3} aria-hidden /> : <span aria-hidden>{q.id.slice(1)}</span>}
+            </span>
+            <span className="sr-only">{q.id}: {done ? "decidida" : q.id === cur ? "atual" : "pendente"}</span>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
 function Deck({ plan, mobile }: { plan: Plan; mobile?: boolean }) {
-  const { d } = useStore()
   const pend = pendingQ(plan)
-  const cur = pend.includes(plan.sel ?? "") ? plan.sel! : pend[0]
-  const one = plan.mode === "um"
-  const shown = PLAN_QUESTIONS.filter((q) => pend.includes(q.id) && (!one || q.id === cur))
+  const cur = pend[0]
+  const q = PLAN_QUESTIONS.find((x) => x.id === cur)
+  const prev = useRef(cur)
+  const slide = prev.current !== cur && !viaKey
+  const scroller = useRef<HTMLDivElement>(null)
+  useEffect(() => { prev.current = cur; scroller.current?.scrollTo({ top: 0 }) }, [cur])
+  const decided = PLAN_QUESTIONS.filter((x) => plan.answers[x.id] && x.id !== cur)
+  const reopened = plan.reopen === "open"
   return (
     <section aria-label="Deck de perguntas" className={cn("flex flex-col", mobile ? "min-h-0 flex-1" : "w-[340px] shrink-0 border-r border-line")}>
-      <div className="space-y-3 border-b border-line px-4 py-3">
-        <div role="group" aria-label="Ritmo das perguntas" className="flex gap-1 rounded-lg bg-hover p-0.5">
-          {([["lote", "Em lote"], ["um", "Um tópico por vez"]] as const).map(([m, label]) => (
-            <button
-              key={m}
-              aria-pressed={plan.mode === m}
-              onClick={() => d({ type: "plan", a: "mode", mode: m })}
-              className={cn("h-6 flex-1 cursor-default rounded-md text-xs font-medium", plan.mode === m ? "bg-surface text-fg shadow-[0_0_0_1px_var(--line-strong)]" : "text-fg-3")}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        {pend.length > 0 ? (
-          <div className="flex items-center gap-2">
-            <StatusGlyph state="waiting" />
-            <h2 className="flex-1 text-[13px] font-semibold text-amber-ink">{pend.length === 1 ? "1 pergunta espera você" : `${pend.length} perguntas esperam você`}</h2>
-            <Button variant="outline" className="h-7 px-2.5" onClick={() => d({ type: "plan", a: "accept" })}>Aceitar recomendadas ({pend.length})</Button>
-          </div>
+      <div className="space-y-2 border-b border-line px-4 py-3">
+        {q ? (
+          <>
+            <div className="flex items-center gap-2">
+              <StatusGlyph state="waiting" />
+              <h2 className="flex-1 text-[13px] font-semibold text-amber-ink">{reopened ? `${q.id} reaberta pelo revisor` : `Pergunta ${PLAN_QUESTIONS.indexOf(q) + 1} de ${PLAN_QUESTIONS.length}`}</h2>
+              <Steps plan={plan} cur={cur} />
+            </div>
+            <p className="text-xs text-fg-3">{reopened ? "Só esta decisão volta para você." : "O planejador perguntou tudo de uma vez; você decide uma por vez."}</p>
+          </>
         ) : (
-          <div className="flex items-center gap-2"><StatusGlyph state="done" /><h2 className="text-[13px] font-semibold">Nenhuma pergunta aberta</h2></div>
+          <div className="flex items-center gap-2"><StatusGlyph state="done" /><h2 className="flex-1 text-[13px] font-semibold">Nenhuma pergunta aberta</h2><Steps plan={plan} /></div>
         )}
       </div>
       {mobile && (
@@ -100,16 +112,27 @@ function Deck({ plan, mobile }: { plan: Plan; mobile?: boolean }) {
           <div className="px-4 pb-4"><PlannerLane plan={plan} /></div>
         </details>
       )}
-      <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 py-3">
-        {one && pend.length > 0 && <p className="text-xs text-fg-3">Pergunta {pend.indexOf(cur) + 1} de {pend.length}</p>}
-        {shown.map((q) => <QCard key={q.id} q={q} plan={plan} focus={q.id === cur} one={one} />)}
+      <div ref={scroller} className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 py-3">
+        {q && <QCard key={q.id + plan.reopen} q={q} plan={plan} slide={slide} />}
+        {decided.length > 0 && (
+          <section aria-label="Decididas" className="pt-1">
+            <h3 className="mb-1 text-xs font-medium text-fg-3">Decididas</h3>
+            <ul className="m-0 list-none divide-y divide-line border-y border-line p-0">
+              {decided.map((x) => (
+                <li key={x.id} className="flex items-center gap-2 py-2">
+                  <span className="min-w-0 flex-1 truncate"><span className="mr-1.5 font-mono text-xs text-fg-3">{x.id}</span>{choice(plan, x.id).opt.label}</span>
+                  <Check className="size-3.5 shrink-0 text-fg-2" aria-label="decidida" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className="flex items-start gap-2.5 border-t border-line px-1 pt-3">
           <span className="mt-[5px]"><StatusGlyph state="stopped" label="aberta, sem bloqueio" /></span>
           <p><span className="font-medium"><span className="mr-1.5 font-mono text-xs font-normal text-fg-3">{PLAN_D5.id}</span>{PLAN_D5.title}</span><span className="mt-0.5 block text-xs text-fg-3">{PLAN_D5.note}</span></p>
         </div>
       </div>
       <p className="kbd-hint flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-4 py-2.5 text-xs text-fg-3">
-        <span className="inline-flex items-center gap-1.5"><kbd>J</kbd><kbd>K</kbd> mover</span>
         <span className="inline-flex items-center gap-1.5"><kbd>1</kbd>–<kbd>3</kbd> escolher</span>
         <span className="inline-flex items-center gap-1.5"><kbd>Enter</kbd> confirmar a escolha</span>
       </p>
@@ -253,10 +276,11 @@ export function Planning() {
   const { s, d } = useStore()
   const plan = s.plan
   const pend = pendingQ(plan)
-  const cur = pend.includes(plan.sel ?? "") ? plan.sel! : pend[0]
+  const cur = pend[0]
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      viaKey = true
       if (typing(e.target)) return
       if (plan.confirm) {
         if (e.key === "Escape") d({ type: "plan", a: "confirm", on: false })
@@ -268,19 +292,15 @@ export function Planning() {
       }
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !cur) return
       const k = e.key.toLowerCase()
-      const i = pend.indexOf(cur)
-      if (k === "j" || k === "arrowdown" || k === "k" || k === "arrowup") {
-        e.preventDefault()
-        d({ type: "plan", a: "sel", id: pend[(i + (k === "j" || k === "arrowdown" ? 1 : -1) + pend.length) % pend.length] })
-        return
-      }
       const q = PLAN_QUESTIONS.find((x) => x.id === cur)!
       // Enter on a focused button activates that button natively.
       if (k === "enter") { if (plan.picks[cur] && !(e.target instanceof HTMLButtonElement && e.target.closest("[data-planning]"))) { e.preventDefault(); d({ type: "plan", a: "answer", id: cur }) } }
       else if (q.options.some((o) => o.key === k)) d({ type: "plan", a: "pick", id: cur, key: k })
     }
+    const ptr = () => { viaKey = false }
     window.addEventListener("keydown", key)
-    return () => window.removeEventListener("keydown", key)
+    window.addEventListener("pointerdown", ptr)
+    return () => { window.removeEventListener("keydown", key); window.removeEventListener("pointerdown", ptr) }
   }, [plan.confirm, pend.join(), cur, plan.picks, d]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const m = useMobile()

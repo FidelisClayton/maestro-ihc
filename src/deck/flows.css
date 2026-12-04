@@ -151,3 +151,7 @@
 .fl-cm em { font-style: normal; font-size: 18px; color: var(--fg-3); }
 .fl-cm.wait { background: var(--amber-wash); border-radius: 8px; padding-inline: 10px; border-block-end: 0; }
 @media (prefers-reduced-motion: reduce) { .fl-fold { transition: opacity 400ms var(--ease-out); } }
+.fl-card { padding: 2px; }
+.fl-qo.col { flex-direction: column; margin-block: 10px; }
+.fl-queue { display: flex; align-items: center; gap: 10px; margin-block: 10px 6px; font-size: 18px; color: var(--fg-2); }
+.fl-plan .fl-decided { margin-block-end: 8px; animation: none; }

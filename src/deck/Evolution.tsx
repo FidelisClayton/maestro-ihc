@@ -5,7 +5,7 @@ import {
   TriangleAlert, Undo2, Wrench, ClipboardList, type LucideIcon,
 } from "lucide-react"
 import { FreshCtx, Glyph, useClock } from "./ui"
-import { hlPy, script, shown, type Ty } from "./py"
+import { CHAT_CPS, CODE_CPS, hlPy, script, shown, type Ty } from "./py"
 import { ordinal as N } from "./steps"
 
 const W = 1360
@@ -18,7 +18,7 @@ const mark = (p: number, k: number, ms: number) => {
   const n = N(p, k)
   ENDS[n] = Math.max(ENDS[n] ?? 0, ms)
 }
-const T = (p: number, k: number, text: string, start = 300, cps = 32) => {
+const T = (p: number, k: number, text: string, start = 300, cps = CODE_CPS) => {
   const s = script(text, start, cps)
   mark(p, k, s.end)
   return { ...s, n: N(p, k) }
@@ -60,30 +60,30 @@ const OK = "14 testes passaram em 0,42 s"
 
 // grey blocks first, then the real parts arrive (up*) and the text types
 const up0 = E(0, 0, 600)
-const s0 = T(0, 0, BASE.join("\n"), 900, 32)
+const s0 = T(0, 0, BASE.join("\n"), 900)
 const up1 = E(1, 1, 900)
-const s1 = T(1, 1, BASE.join("\n"), 1200, 42)
+const s1 = T(1, 1, BASE.join("\n"), 1200)
 const up2 = E(1, 2, 250)
-const a4 = T(1, 2, "    session.re", 1000, 30)
+const a4 = T(1, 2, "    session.re", 1000)
 const pop4 = E(1, 2, a4.end + 150)
 const sel4 = [pop4.ms + 450, pop4.ms + 650, pop4.ms + 850]
 const acc4 = E(1, 2, pop4.ms + 1100)
-const b4 = T(1, 2, " = int(time.time())", acc4.ms + 250, 36)
+const b4 = T(1, 2, " = int(time.time())", acc4.ms + 250)
 const up3 = E(1, 3, 250)
-const cmd1 = T(1, 3, CMD, 700, 36)
+const cmd1 = T(1, 3, CMD, 700)
 const err1 = E(1, 3, cmd1.end + 350)
-const s2 = T(2, 0, "left <", 300, 26)
+const s2 = T(2, 0, "left <", 300)
 const think2 = E(2, 0, s2.end + 250)
 const ghost2 = E(2, 1, 500)
 const acc2 = E(2, 2, 250)
 const out2 = E(2, 2, 1250) // zoom back out after the Tab
-const m1 = T(3, 0, MSG1, 900, 34) // the chat pane slides in first
+const m1 = T(3, 0, MSG1, 900, CHAT_CPS) // the chat pane slides in first
 const send3 = E(3, 0, m1.end + 450)
 const r1 = T(3, 1, R1, 300, 55)
 const edit3 = E(3, 2, 250)
-const cmd3 = T(3, 2, CMD, 800, 36)
+const cmd3 = T(3, 2, CMD, 800)
 const ok3 = E(3, 2, cmd3.end + 300)
-const m2 = T(4, 0, MSG2, 350, 34)
+const m2 = T(4, 0, MSG2, 350, CHAT_CPS)
 const send4 = E(4, 0, m2.end + 450)
 const r2 = T(4, 0, R2, send4.ms + 300, 55)
 // the agent edits two more files while its reply streams
@@ -92,7 +92,7 @@ const testS = T(4, 0, TEST_PY, tokS.end + 300, 110)
 const d1 = T(4, 1, D1, 450, 110)
 const d2 = T(4, 1, D2, d1.end + 250, 110)
 const d3 = T(4, 1, D3, d2.end + 250, 110)
-const run0 = T(5, 0, RUNMSG, 700, 32)
+const run0 = T(5, 0, RUNMSG, 700, CHAT_CPS)
 const st0 = run0.end + 400
 const st5 = STEPS5.map((s, i) => T(5, 0, s, st0 + i * 1150, 55))
 const fin5 = T(5, 0, FINAL, st0 + STEPS5.length * 1150, 60)
@@ -106,11 +106,11 @@ const ERRS: [number, string][] = [
   [4, "Testes falharam · 3 de 14"], [1, "Build quebrado: ModuleNotFoundError"], [14, "Timeout na API"],
   [3, "Conflito de merge em auth/session.py"], [6, "Sem memória (exit 137)"], [12, "Lint: 12 erros"],
 ]
-const QSC = QS.map(([tile, s], i) => ({ tile, ...T(6, 0, s, 1100 + i * 300, 45) }))
-const ERC = ERRS.map(([tile, s], i) => ({ tile, ...T(6, 1, s, 300 + i * 300, 45) }))
+const QSC = QS.map(([tile, s], i) => ({ tile, ...T(6, 0, s, 600 + i * 200, 60) }))
+const ERC = ERRS.map(([tile, s], i) => ({ tile, ...T(6, 0, s, 600 + QS.length * 200 + 300 + i * 220, 60) }))
 
-// facts (step 7): two per press; counters run linearly, visuals pop in
-mark(7, 0, 1900)
+// facts (step 7): one per press; counters run linearly, visuals pop in
+for (let c = 0; c < 4; c++) mark(7, c, 2000)
 const prog = (k: number, n: number, t: number, dur: number, delay = 150) => {
   const m = N(7, k)
   return n > m ? 1 : n < m ? 0 : Math.min(1, Math.max(0, (t - delay) / dur))
@@ -312,7 +312,7 @@ function Grid({ n, t, dim }: { n: number; t: number; dim: boolean }) {
           <Glyph s="waiting" size={16} />
           <b>{qs.length}</b> esperando você
         </div>
-        <div className="count err rv" data-off={n < N(6, 1)}>
+        <div className="count err rv" data-off={!go(ERC[0])}>
           <Glyph s="error" size={16} />
           <b>{es.length}</b> com erro
         </div>
@@ -348,8 +348,8 @@ const CARDS = ["D1", "D2", "D3", "D4"]
 function Facts({ n, t }: { n: number; t: number }) {
   const fresh = useContext(FreshCtx)
   const u0 = prog(0, n, t, 1100)
-  const u1 = prog(0, n, t, 1200, 550)
-  const off = (c: number) => n < N(7, c >> 1) // two facts per press
+  const u1 = prog(1, n, t, 1200)
+  const off = (i: number) => n < N(7, i) // fact i arrives on press i; earlier ones stay put
   return (
     <div className="facts" data-still={!fresh}>
       <div className="cell rv" data-off={off(0)}>

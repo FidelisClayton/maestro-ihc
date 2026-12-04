@@ -175,35 +175,48 @@ function Delivery({ stage }: { stage: number }) {
 const PARTS: [string, string][] = [["Tabela de vendas", "Agente 2"], ["Gráfico mensal", "Agente 1"], ["Gráfico por região", "Agente 3"], ["Datas formatadas", "Agente 4"], ["Testes da tela", "Agente 4"]]
 
 function Planning({ stage, k }: { stage: number; k: number }) {
-  const t = useClock(k, stage ? 3000 : 0)
-  const picks = (i: number) => stage >= 1 && t > 350 + i * 300
-  const closed = stage >= 1 && t > 1900
+  const t = useClock(k, stage === 1 ? 2200 : stage >= 2 ? 3000 : 0)
+  // One decision card at a time: the next one slides in only after the previous is decided.
+  const qi = stage === 0 || (stage === 1 && t <= 1300) ? 0 : 1
+  const picked = stage >= 1 && t > 350
+  const closed = stage >= 2 && t > 1300
+  const deciding = stage === 1 ? 0 : 1
+  const q = PLAN_QUESTIONS[qi]
+  const decided = PLAN_QUESTIONS.slice(0, qi)
   return (
     <div className="fl-plan">
       <div className="fl-fold" data-open={!closed}>
         <div>
           <div className="fl-top"><Glyph s="waiting" /> Espera você <span>Agente de plano · há 4 min</span></div>
-          <h3 className="rv">4 perguntas antes do plano · tela de relatórios</h3>
-          <p className="fl-ctx rv" style={{ ["--d" as string]: 80 }}>Todas reversíveis até o plano ser aprovado. Relacionada: D5, a biblioteca de gráficos, fica aberta para os agentes perguntarem.</p>
-          {PLAN_QUESTIONS.map((q, i) => (
-            <div className="fl-q rv" key={q.id} style={{ ["--d" as string]: 150 + i * 90 }}>
-              <div className="fl-qh"><b>{q.id}</b> {q.title}</div>
-              <div className="fl-qo">
-                {q.options.map((o) => (
-                  <div className="fl-pill" key={o.key} data-on={picks(i) && o.rec}>
-                    <div><Kbd>{o.key}</Kbd> {o.label} {o.rec && <Rec />}</div>
-                    <small>{o.rec ? o.reason : o.effect}</small>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <p className="fl-queue rv">
+            <span className="fl-segs">{PLAN_QUESTIONS.map((x, i) => <i key={x.id} data-on={i <= qi} />)}</span>
+            4 perguntas na fila · {qi + 1} de 4
+          </p>
+          {decided.map((d) => (
+            <div className="fl-decided" key={d.id}><Glyph s="done" /> Você decidiu {d.id} · {d.options.find((o) => o.rec)!.label}</div>
           ))}
-          <p className="fl-hint"><Kbd>1</Kbd> <Kbd>2</Kbd> <Kbd>3</Kbd> escolher em cada pergunta</p>
+          <div key={q.id} className="fl-card">
+            <h3 className="rv">{q.id} · {q.title}</h3>
+            <p className="fl-ctx rv" style={{ ["--d" as string]: 60 }}>{q.talk}</p>
+            <div className="fl-qo col">
+              {q.options.map((o, i) => (
+                <div className="fl-pill rv" key={o.key} data-on={picked && o.rec && qi === deciding} style={{ ["--d" as string]: 120 + i * 70 }}>
+                  <div><Kbd>{o.key}</Kbd> {o.label} {o.rec && <Rec />}</div>
+                  <small>{o.rec ? `${o.reason}. ${o.effect}.` : o.effect}</small>
+                </div>
+              ))}
+            </div>
+            <dl className="fl-meta rv" style={{ ["--d" as string]: 320 }}>
+              <dt>Quem espera</dt><dd>{q.ctx.waiting}</dd>
+              <dt>Reversível</dt><dd>{q.ctx.undo}</dd>
+              <dt>Relacionadas</dt><dd>{q.ctx.related.join(" · ")}</dd>
+            </dl>
+          </div>
         </div>
       </div>
       {closed && (
         <div className="fl-after">
-          <div className="fl-decided"><Glyph s="done" /> Você decidiu as 4 perguntas · 09:41</div>
+          <div className="fl-decided"><Glyph s="done" /> D2 decidida · D3 e D4 decididas: Lucide e 4 agentes</div>
           <div className="fl-how">
             <h4>Como fica quando isso entrar</h4>
             <div className="fl-ba">

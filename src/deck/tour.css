@@ -11,3 +11,13 @@
   opacity: 1;
   transition: opacity 220ms var(--ease-out);
 }
+
+/* Notes rows: one per press, short ease-out in. */
+.notes section.row { animation: none; opacity: 0; transform: translateY(8px); }
+.notes section.row[data-in="true"] { opacity: 1; transform: none; }
+.notes section.row p { color: inherit; font-weight: 400; }
+.notes section.row[data-c="true"] p { color: var(--accent-ink); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .notes section.row { transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+  .notes section.row[data-in="false"] { transition-duration: 120ms; }
+}

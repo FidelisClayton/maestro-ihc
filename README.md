@@ -43,4 +43,4 @@ npm run dev     # protótipo em /, apresentação em /deck.html
 npm run build   # saída em dist/
 ```
 
-Stack: Vite, React, TypeScript, Tailwind 4, shadcn/ui, Recharts. Em desenvolvimento, o React Grab carrega para comentar elementos da tela; ele não entra no build.
+Stack: Vite, React, TypeScript, Tailwind 4, shadcn/ui, Recharts.

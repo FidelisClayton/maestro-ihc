@@ -3,20 +3,18 @@ import type { Msg } from "./thread"
 import { COMMENTS, PLAN_QUESTIONS, PR, REOPEN_DONE_TIME, REQUESTS, SCENES, SEED_RECORDS, type DecisionRecord, type PrStage, type Scene, type SceneId, type Task, type TimelineEvent } from "./data"
 
 export type Plan = {
-  mode: "lote" | "um"
   /** Chosen but not yet confirmed option per question. */
   picks: Record<string, string>
   answers: Record<string, string>
   /** The reviewer contested D2: "open" until Pedro answers again. */
   reopen: "none" | "open" | "done"
-  sel: string | null
   version: number
   /** Plan sections that changed since Pedro last read them. */
   fresh: string[]
   confirm: boolean
 }
 const DECIDE = ["D1", "D2", "D3", "D4"]
-const initPlan = (): Plan => ({ mode: "lote", picks: {}, answers: {}, reopen: "none", sel: "D1", version: 1, fresh: [], confirm: false })
+const initPlan = (): Plan => ({ picks: {}, answers: {}, reopen: "none", version: 1, fresh: [], confirm: false })
 /** Sections each answer touches. */
 const TOUCHES: Record<string, string[]> = {
   D1: ["resultado", "escopo", "fora", "decisoes", "partes"], D2: ["resultado", "escopo", "fora", "decisoes", "riscos"],
@@ -79,11 +77,8 @@ type Action =
   | { type: "step" }
   | { type: "say"; task: string; msg: Msg }
   | { type: "pr"; a: "open" | "comments" | "send" | "settle" | "approve" | "auto" }
-  | { type: "plan"; a: "mode"; mode: Plan["mode"] }
   | { type: "plan"; a: "pick"; id: string; key: string }
   | { type: "plan"; a: "answer"; id: string }
-  | { type: "plan"; a: "accept" }
-  | { type: "plan"; a: "sel"; id: string }
   | { type: "plan"; a: "read"; section?: string }
   | { type: "plan"; a: "confirm"; on: boolean }
 
@@ -187,17 +182,12 @@ function reducePlan(p: Plan, a: Extract<Action, { type: "plan" }>): Plan {
       if (reopened) n.reopen = "done"
     }
     if (n.reopen === "none" && DECIDE.every((id) => n.answers[id])) { n.reopen = "open"; n.fresh.push("decisoes", "riscos") }
-    const left = pendingQ(n)
-    n.sel = left.find((id) => id > (ids[ids.length - 1] ?? "")) ?? left[0] ?? null
     n.fresh = [...new Set(n.fresh)]
     return n
   }
   switch (a.a) {
-    case "mode": return { ...p, mode: a.mode }
-    case "pick": return { ...p, picks: { ...p.picks, [a.id]: a.key }, sel: a.id }
+    case "pick": return { ...p, picks: { ...p.picks, [a.id]: a.key } }
     case "answer": return answer(p, [a.id])
-    case "accept": return answer(p, pendingQ(p))
-    case "sel": return { ...p, sel: a.id }
     case "read": return { ...p, fresh: a.section ? p.fresh.filter((x) => x !== a.section) : [] }
     case "confirm": return { ...p, confirm: a.on }
   }

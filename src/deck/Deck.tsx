@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react"
 import { Evolution } from "./Evolution"
 import { AppTour } from "./AppTour"
 import { FlowLeft, FlowRight } from "./Flows"
-import { ACTS, CLOSE_K, EVO_K, REGIONS, STEPS, type Step } from "./steps"
+import { ACTS, EVO_K, REGIONS, ROWS, STEPS, type Step } from "./steps"
+import { Close } from "./Close"
 import { Harness, Slide, TDAH, type SlideId } from "./Slides"
-import { FreshCtx, Glyph, Layer, finishers } from "./ui"
+import { FreshCtx, Layer, finishers } from "./ui"
 
 const N = STEPS.length
 const APP0 = STEPS.findIndex((x) => x.scene === "app")
@@ -139,15 +140,18 @@ export function Deck() {
           <Caption s={s} />
 
           <Layer on={s.scene === "hero"} className="hero">
-            <h1>Maestro</h1>
-            <p>Como a interface do desenvolvedor evoluiu — e o que falta agora</p>
-            <small>Clayton Fidelis · Interação Humano-Computador</small>
+            <h1>Harness Otimizado para Desenvolvedores Neurodivergentes</h1>
+            <p>Maestro: orquestração de dezenas de agentes de IA para quem tem TDAH, autismo ou altas habilidades</p>
+            <footer>
+              <small><b>Aluno</b> Clayton Fidelis</small>
+              <small><b>Disciplina</b> Interação Humano-Computador (IHC)</small>
+            </footer>
           </Layer>
 
           <div className="win" data-show={g.a.show} data-bar={g.bar} style={style(g.a)}>
             <div className="bar"><i /><i /><i /><span>{winTitle}</span></div>
             <div className="body">
-              <Layer on={s.scene === "evo"}><Evolution p={s.p ?? 7} k={s.k ?? (s.p === undefined ? EVO_K[7] - 1 : 0)} /></Layer>
+              <Layer on={s.scene === "evo"}><Evolution p={s.p ?? 7} k={s.p === undefined ? EVO_K[7] - 1 : s.k ?? 0} /></Layer>
               {appLoaded && <AppTour region={region} size={size} on={s.scene === "app"} />}
               <Layer on={s.scene === "harness"}><Harness k={s.k ?? 0} /></Layer>
               <Layer on={flow}><FlowLeft flow={s.flow ?? 0} k={s.k ?? 0} /></Layer>
@@ -160,43 +164,35 @@ export function Deck() {
           </div>
 
           <div className="notes" data-on={!!info} key={region}>
-            {info && (
-              <>
-                {([["O que é", info.o], ["Por que existe", info.w], [`Conceito de IHC · ${info.eng}`, info.c], ["Como ajuda o Pedro", info.p]] as const).map(([l, t], i) => (
-                  <section key={l} style={{ ["--i" as string]: i }}>
-                    <h4>{l}</h4>
+            {info &&
+              ([
+                ["O que é", info.o],
+                ["Por que existe", info.w],
+                ["Limitação do TDAH", info.lim],
+                [`Conceito de IHC · ${info.eng}`, info.c],
+                ["Como ajuda o Pedro", info.p],
+              ] as const).map(([l, t], i) => (
+                // One row per press: k counts the rows already shown (all of them when the step has no k).
+                <section key={l} className="row" data-in={(s.k ?? ROWS) > i} data-c={i === 3}>
+                  <h4>{l}</h4>
+                  {typeof t === "string" ? (
                     <p>{t}</p>
-                  </section>
-                ))}
-                {info.lim && (
-                  <section style={{ ["--i" as string]: 4 }}>
-                    <h4>Limitação do TDAH</h4>
+                  ) : (
                     <div className="chips lim">
-                      {info.lim.map((i) => {
-                        const [Ico, name] = TDAH[i]
+                      {t.map((n) => {
+                        const [Ico, name] = TDAH[n]
                         return <span key={name}><Ico size={15} strokeWidth={1.7} />{name}</span>
                       })}
                     </div>
-                  </section>
-                )}
-              </>
-            )}
+                  )}
+                </section>
+              ))}
           </div>
 
           <Layer on={s.scene === "slide"}><Slide id={lastSlide.current} k={lastK.current} key={lastSlide.current} /></Layer>
 
           <Layer on={s.scene === "close"} className="close">
-            <h1>A interface diz o estado.</h1>
-            <ul>
-              {[
-                ["Planejar sem ser interrompido", "As perguntas esperam em lote até Pedro chamar."],
-                ["Decidir uma vez", "Pedidos iguais viram um cartão, com recomendada e registro."],
-                ["Entregar o que começou", "O limite de 3 tarefas ativas e o “Você parou aqui” levam cada uma até o fim."],
-              ].map(([t, d], i) => (
-                <li key={t} className="rv" data-off={(s.k ?? CLOSE_K) < 1} style={{ transitionDelay: `${i * 160}ms` }}><Glyph s="done" size={12} /><b>{t}</b><span>{d}</span></li>
-              ))}
-            </ul>
-            <a className="rv" data-off={(s.k ?? CLOSE_K) < 1} style={{ transitionDelay: "480ms" }} href="./index.html" onClick={(e) => e.stopPropagation()}>Abrir o protótipo</a>
+            <Close k={s.k ?? 0} />
           </Layer>
         </div>
       </div>

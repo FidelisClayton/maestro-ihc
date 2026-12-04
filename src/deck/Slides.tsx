@@ -1,10 +1,12 @@
 import {
-  AppWindow, ArrowDown, Check, MessageSquareOff, Timer, ArrowUp, BatteryLow, BellRing, Brain, CodeXml, Eye, Flag, FileText, Flame, Focus, HardDrive, Hourglass, KeyboardOff, LayoutDashboard, Loader, MessagesSquare, Moon, Play, Radio, RotateCcw, ShieldCheck, Signpost, Split, Target, TriangleAlert, UserRound, Watch, type LucideIcon,
+  AppWindow, ArrowDown, Check, MessageSquareOff, Timer, ArrowUp, BatteryLow, BellRing, Brain, CodeXml, Eye, Flag, FileText, Flame, Focus, HardDrive, Hourglass, KeyboardOff, LayoutDashboard, Loader, MessagesSquare, Moon, Network, Play, Radio, RotateCcw, ShieldCheck, Signpost, Split, Target, TriangleAlert, UserRound, Watch, type LucideIcon,
 } from "lucide-react"
-import { Glyph, useClock } from "./ui"
+import { useContext } from "react"
+import { FreshCtx, Glyph, useClock } from "./ui"
+import { Wall } from "./scenes/wall"
 import "./slides.css"
 
-export type SlideId = "persona" | "tdah" | "thesis" | "arch" | "uml" | "paradigm" | "data"
+export type SlideId = "persona" | "tdah" | "wall" | "thesis" | "arch" | "uml" | "paradigm" | "data"
 
 const rv = (off: boolean, i = 0) => ({ className: "rv", "data-off": off, style: { ["--i" as string]: i } })
 
@@ -17,12 +19,16 @@ const Chips = ({ items, off, icons }: { items: string[]; off: boolean; icons?: L
   </div>
 )
 
-const TRAITS = ["memória de trabalho", "interrupções", "hiperfoco", "cegueira temporal", "dificuldade de finalizar", "paralisia de decisão", "busca por complexidade"]
+/** Same icons as the cards on the TDAH slide. Blue: memory, attention and follow-through; violet: focus and decisions. */
+const TRAITS: [string, LucideIcon, "blue" | "violet"][] = [
+  ["memória de trabalho", Brain, "blue"], ["interrupções", BellRing, "blue"], ["hiperfoco", Focus, "violet"], ["cegueira temporal", Hourglass, "blue"],
+  ["dificuldade de finalizar", Flag, "blue"], ["paralisia de decisão", Split, "violet"], ["busca por complexidade", Network, "violet"],
+]
 
 function Persona({ k }: { k: number }) {
   // rows appear in three presses: g is the press that reveals the row, i its place in the stagger
   const row = (g: number, i: number, Ico: LucideIcon, label: string, body: React.ReactNode, cls = "") => (
-    <div key={label} className={`prow rv ${cls}`} data-off={k < g} style={{ ["--i" as string]: i * 3 }}>
+    <div key={label} className={`prow rv ${cls}`} data-off={k < g} style={{ ["--i" as string]: 0 }}>
       <dt><Ico size={20} strokeWidth={1.6} />{label}</dt>
       <dd>{body}</dd>
     </div>
@@ -30,7 +36,7 @@ function Persona({ k }: { k: number }) {
   return (
     <dl className="persona">
       {row(0, 0, UserRound, "Perfil", <>29 anos<Chips items={["TDAH", "altas habilidades"]} off={k < 0} /></>)}
-      {row(0, 1, CodeXml, "Conhecimento", <>
+      {row(1, 0, CodeXml, "Conhecimento", <>
         Domina o código e domina desenvolvimento agêntico.
         <div className="bars">
           {[["Código", 95], ["Desenvolvimento agêntico", 90]].map(([l, v]) => (
@@ -38,12 +44,14 @@ function Persona({ k }: { k: number }) {
           ))}
         </div>
       </>)}
-      {row(1, 0, Target, "Necessidades", "Entender o panorama geral do seu trabalho sem precisar ler páginas e mais páginas de texto.")}
-      {row(1, 1, TriangleAlert, "Dificuldades", <Chips items={TRAITS} off={k < 1} />)}
-      {row(1, 2, LayoutDashboard, "Modelo mental esperado", "Um painel de CI e uma caixa de entrada, não um chat que ele precisa consultar.")}
-      {row(2, 0, Moon, "Como Pedro se sente no fim do dia", <>
+      {row(2, 0, Target, "Necessidades", "Entender o panorama geral do seu trabalho sem precisar ler páginas e mais páginas de texto.")}
+      {row(3, 0, TriangleAlert, "Dificuldades", <div className="chips traits">
+        {TRAITS.map(([t, Ico, tone], i) => <span key={t} data-tone={tone} {...rv(k < 3, i)}><Ico size={19} strokeWidth={1.7} />{t}</span>)}
+      </div>)}
+      {row(4, 0, LayoutDashboard, "Modelo mental esperado", "Um painel de CI e uma caixa de entrada, não um chat que ele precisa consultar.")}
+      {row(5, 0, Moon, "Como Pedro se sente no fim do dia", <>
         Às 18h, os agentes trabalharam muito e nenhuma tarefa foi entregue.
-        <Chips items={["Frustrado: começou muito e entregou pouco", "Mente extremamente cansada", "Burnouts frequentes"]} off={k < 2} icons={[BatteryLow, Brain, Flame]} />
+        <Chips items={["Frustrado: começou muito e entregou pouco", "Mente extremamente cansada", "Burnouts frequentes"]} off={k < 5} icons={[BatteryLow, Brain, Flame]} />
       </>, "calm")}
     </dl>
   )
@@ -61,14 +69,14 @@ export const TDAH: [LucideIcon, string, string][] = [
   [FileText, "Sobrecarga com excesso de texto", "Paredes de texto exigem a memória que já está no limite."],
 ]
 
-/** Press that reveals each limitation: 1–2, 3–5, then the "e também" four. */
-const TDAH_GROUP = [0, 0, 1, 1, 1, 2, 2, 2, 2]
+/** Press that reveals each limitation: 1–2, 3–5, then each of the "e também" four on its own. */
+const TDAH_GROUP = [0, 0, 1, 1, 1, 2, 3, 4, 5]
 
 function Tdah({ k }: { k: number }) {
   return (
     <div className="tdah">
       {TDAH.map(([Ico, t, d], i) => (
-        <section key={t} {...rv(k < TDAH_GROUP[i], i - [0, 0, 2, 2, 2, 5, 5, 5, 5][i])}>
+        <section key={t} {...rv(k < TDAH_GROUP[i], i - [0, 0, 2, 2, 2, 5, 6, 7, 8][i])}>
           <span className="tico"><Ico size={28} strokeWidth={1.6} /></span>
           <h3>{t}</h3>
           <p>{d}</p>
@@ -107,110 +115,131 @@ function Thesis({ k }: { k: number }) {
 }
 
 /* Architecture: positions in the 1440x640 stage of .arch */
+type P = [number, number]
 const AY = (i: number) => 30 + i * 41 + 18
-const POOL = (p: number): [number, number] => [236 + (p % 4) * 20, 120 + Math.floor(p / 4) * 40]
-const INSIDE = (p: number): [number, number] => [420 + (p % 5) * 36, 180 + Math.floor(p / 5) * 30]
-const SURV_P = [3, 8, 11, 14, 16, 19]
-const SURV = (s: number): [number, number] => [684 + (s % 3) * 22, 240 + Math.floor(s / 3) * 30]
-const QUEUE = (s: number): [number, number] => [826 + s * 38, 376]
-const PEDRO = (s: number): [number, number] => [1336 + (s % 2) * 24, 330 + Math.floor(s / 2) * 20]
-const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3)
-const lerp = (a: [number, number], b: [number, number], e: number): [number, number] => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]
+const ORIGIN = (p: number): P => [190, AY(p % 10)]
+/** Where each request waits inside the task orchestrator. */
+const ZONE = (p: number): P => [372 + (p % 5) * 50, 346 + Math.floor(p / 5) * 26]
+const SURV_P = [3, 6, 8, 11, 14, 19]
+const SV = (s: number): P => [420 + (s % 3) * 66, 364 + Math.floor(s / 3) * 34]
+const QUEUE = (s: number): P => [836 + s * 40, 384]
+const CARD = (c: number): P => [1277, 266 + c * 111]
+/** 14 requests do not reach the main orchestrator: 5 are settled by a rule, 9 repeat another request and fold into it. */
+const GONE = [0, 1, 2, 4, 5, 7, 9, 10, 12, 13, 15, 16, 17, 18]
+const POLICY = [2, 9, 12, 16, 18]
+const MERGE: Record<number, number> = { 0: 6, 15: 6, 10: 3, 17: 3, 1: 8, 4: 11, 5: 14, 7: 19, 13: 8 }
 const KIND = (p: number) => (p % 7 === 3 ? "err" : p % 3 === 0 ? "auth" : "ask")
-const ARCH_END = [2300, 2000, 1400, 1500]
-const FIRE = 700 // the agents are on screen before the first request leaves
+const ARCH_END = [1000, 2300, 3000, 2000, 1800]
 
-/** Where particle p is at step k, t ms in: [x, y, opacity, burst progress]. */
-function spot(p: number, step: number, t: number): [number, number, number, number] | null {
-  const k = step + 1 // the particle choreography counts from the first agent appearing
+const clamp = (x: number) => Math.min(1, Math.max(0, x))
+/** Ease-in-out for things that cross the screen: they start and stop softly. */
+const io = (x: number) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }
+/** Point at eased progress e on a quadratic curve a→b, bowed sideways by `bow` px. */
+function arc(a: P, b: P, e: number, bow: number): P {
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1
+  const cx = (a[0] + b[0]) / 2 - (dy / len) * bow, cy = (a[1] + b[1]) / 2 + (dx / len) * bow, u = 1 - e
+  return [u * u * a[0] + 2 * u * e * cx + e * e * b[0], u * u * a[1] + 2 * u * e * cy + e * e * b[1]]
+}
+type Spot = { x: number; y: number; o: number; s: number; b: number }
+const pt = ([x, y]: P, o = 1, s = 1, b = 0): Spot => ({ x, y, o, s, b })
+
+const MERGE_AT = (p: number) => 250 + GONE.indexOf(p) * 110
+const MERGE_MS = 650
+const GLIDE = 2250
+const SURV_GROW = (s: number, t: number) => {
+  const p = SURV_P[s]
+  return 1 + 0.16 * Object.entries(MERGE).filter(([q, to]) => to === p && t >= MERGE_AT(+q) + MERGE_MS).length
+}
+
+/** Where request p is at step k, t ms in. Each step settles on a state that a reload shows directly (t = Infinity). */
+function spot(p: number, k: number, t: number): Spot | null {
   const s = SURV_P.indexOf(p)
-  const O: [number, number] = [190, AY(p % 10)]
+  const bow = (p % 2 ? 1 : -1) * (26 + (p % 4) * 7)
   if (k === 1) {
-    const d = t - FIRE - p * 45
-    return d < 0 ? null : [...lerp(O, POOL(p), ease(d / 650)), 1, 0]
+    const d = t - (150 + p * 50)
+    return d < 0 ? null : pt(arc(ORIGIN(p), ZONE(p), io(d / 900), bow), clamp(d / 140))
   }
   if (k === 2) {
-    const d = t - (300 + p * 40)
-    if (s < 0) {
-      if (d < 0) return [...POOL(p), 1, 0]
-      const m = d / 350
-      if (m < 1) return [...lerp(POOL(p), INSIDE(p), ease(m)), 1, 0]
-      const b = (d - 350) / 500
-      return b >= 1 ? null : [...INSIDE(p), 1 - b, b]
+    if (s >= 0) {
+      const g = clamp((t - GLIDE) / 600)
+      return pt(arc(ZONE(p), SV(s), io(g), 0), 1, SURV_GROW(s, t))
     }
-    return [...lerp(POOL(p), SURV(s), ease(d / 600)), 1, 0]
+    const d = t - MERGE_AT(p)
+    if (d < 0) return pt(ZONE(p))
+    if (POLICY.includes(p)) return d >= 500 ? null : pt(ZONE(p), 1 - d / 500, 1, d / 500)
+    const m = d / MERGE_MS
+    return m >= 1 ? null : pt(arc(ZONE(p), ZONE(MERGE[p]), io(m), bow / 2), m < 0.8 ? 1 : (1 - m) / 0.2, 1 - 0.4 * io(m))
   }
-  if (s < 0) return null
-  if (k === 3) return [...lerp(SURV(s), QUEUE(s), ease((t - s * 80) / 600)), 1, 0]
-  const d = (t - s * 50) / 700
-  return d >= 1 ? null : [...lerp(QUEUE(s), PEDRO(s), ease(d)), 1, 0]
+  if (s < 0 || k < 2) return null
+  const grow = SURV_GROW(s, Infinity)
+  if (k === 3) return pt(arc(SV(s), QUEUE(s), io((t - (200 + s * 70)) / 1000), -bow), 1, grow)
+  const m = (t - (150 + s * 70)) / 900
+  return m >= 1 ? null : pt(arc(QUEUE(s), CARD(s % 2), io(m), bow / 2), m < 0.85 ? 1 : (1 - m) / 0.15, grow - 0.4 * io(m))
 }
 
 const BULLETS_T = ["Coordena os agentes", "Junta pedidos repetidos", "Resolve o trivial por política ou decisão anterior", "Consolida tudo para uma revisão única"]
 const BULLETS_M = ["Mostra onde focar e a visão do dia", "Decide quando cada pedido chega a Pedro", "Segura pedidos durante o bloco de foco", "Gera o relatório de progresso do time"]
+const COUNTS = ["10 agentes trabalhando em paralelo", "20 pedidos de decisão", "20 pedidos → 6 depois do filtro", "20 pedidos → 6 em espera no bloco de foco"]
 
 function Arch({ k }: { k: number }) {
-  const t = useClock(k, ARCH_END[k] ?? 0)
-  const fired = k > 0 || t >= FIRE
-  const emit = (i: number) => fired && [0, 1, 2, 4, 5, 7, 8, 9].includes(i)
+  const t = useClock(k, ARCH_END[k])
+  const hold = k === 3
   return (
     <div className="arch">
       <svg className="aedges" viewBox="0 0 1440 640" aria-hidden>
-        <g className="rv" data-off={k < 2}><path d="M640 235H786" /><path className="head" d="M778 230L786 235L778 240" /></g>
-        <g className="rv" data-off={k < 3}><path d="M1100 235H1236" /><path className="head" d="M1228 230L1236 235L1228 240" /></g>
+        <g className="rv" data-off={k < 3}><path d="M640 235H786" /><path className="head" d="M778 230L786 235L778 240" /></g>
+        <g className="rv" data-off={k < 4}><path d="M1100 235H1236" /><path className="head" d="M1228 230L1236 235L1228 240" /></g>
       </svg>
-      <span className="elab rv" data-off={k < 2} style={{ insetInlineStart: 640, insetBlockStart: 186 }}>filtra</span>
-      <span className="elab two rv" data-off={k < 3} style={{ insetInlineStart: 1100, insetBlockStart: 178 }}>escolhe o<br />momento</span>
+      <span className="elab rv" data-off={k < 3} style={{ insetInlineStart: 640, insetBlockStart: 186 }}>filtra</span>
+      <span className="elab two rv" data-off={k < 4} style={{ insetInlineStart: 1100, insetBlockStart: 178 }}>escolhe o<br />momento</span>
 
       {Array.from({ length: 10 }, (_, i) => (
-        <div key={i} className="anode rv" data-off={false} style={{ insetBlockStart: 30 + i * 41, ["--i" as string]: i }}>
-          <Glyph s={emit(i) ? "waiting" : "working"} size={12} />Agente {i + 1}
+        <div key={i} className="anode rv" data-off={k === 0 && t < 40} style={{ insetBlockStart: 30 + i * 41, ["--i" as string]: i + 1 }}>
+          <Glyph s={k > 1 || (k === 1 && t >= 150 + i * 50 + 60) ? "waiting" : "working"} size={12} />Agente {i + 1}
         </div>
       ))}
 
-      <section className="abox" data-ghost={k < 1} data-off={!fired} style={{ insetInlineStart: 330, inlineSize: 310 }}>
-        <div className="rv" data-off={k < 1}>
-          <h3>Orquestrador da tarefa</h3>
-          <small>um por tarefa</small>
-          <ul>{BULLETS_T.map((b) => <li key={b}>{b}</li>)}</ul>
-        </div>
+      <section className="abox" data-off={k < 1} style={{ insetInlineStart: 330, inlineSize: 310 }}>
+        <h3>Orquestrador da tarefa</h3>
+        <small>um por tarefa</small>
+        <ul>{BULLETS_T.map((b, i) => <li key={b} className="rv" data-off={k < 2} style={{ ["--i" as string]: i * 2 }}>{b}</li>)}</ul>
       </section>
 
-      <section className="abox" data-off={k < 2} style={{ insetInlineStart: 790, inlineSize: 310 }}>
+      <section className="abox" data-off={k < 3} style={{ insetInlineStart: 790, inlineSize: 310 }}>
         <h3>Orquestrador principal</h3>
         <small>um acima de todas as tarefas</small>
         <ul>{BULLETS_M.map((b) => <li key={b}>{b}</li>)}</ul>
-        <div className="queue"><Timer size={14} strokeWidth={1.8} />bloco de foco</div>
+        <div className="queue" data-hold={hold}><Timer size={14} strokeWidth={1.8} />bloco de foco</div>
       </section>
 
-      <section className="abox pedro" data-off={k < 3} style={{ insetInlineStart: 1236, inlineSize: 204 }}>
+      <section className="abox pedro" data-off={k < 4} style={{ insetInlineStart: 1236, inlineSize: 204 }}>
         <h3><UserRound size={20} strokeWidth={1.7} />Pedro</h3>
         <small>um cartão visual por decisão, responde por atalho</small>
         {["Qual biblioteca de gráficos?", "CSV vazio precisa de teste?"].map((c, i) => (
-          <div key={c} className="dcard2 rv" data-off={k < 3} style={{ ["--i" as string]: 14 + i * 5 }}><kbd>{i + 1}</kbd>{c}</div>
+          <div key={c} className="dcard2 rv" data-off={k < 4 || t < 750 + i * 140} style={{ ["--i" as string]: 0 }}><kbd>{i + 1}</kbd>{c}</div>
         ))}
       </section>
 
       {Array.from({ length: 20 }, (_, p) => {
         const sp = spot(p, k, t)
         if (!sp) return null
-        const [x, y, o, b] = sp
+        const { x, y, o, s, b } = sp
         return b > 0 ? (
           <span key={p} className="burst" style={{ transform: `translate(${x - 9}px, ${y - 9}px) scale(${0.6 + b * 0.6})`, opacity: o }}><Check size={16} strokeWidth={2.4} /></span>
         ) : (
-          <i key={p} className={`pt ${KIND(p)}`} style={{ transform: `translate(${x - 6}px, ${y - 6}px)`, opacity: o }} />
+          <i key={p} className={`pt ${KIND(p)}`} style={{ transform: `translate(${x - 6}px, ${y - 6}px) scale(${s})`, opacity: o }} />
         )
       })}
 
-      <div className="legend rv" data-off={!fired}>
+      <div className="legend rv" data-off={k < 1}>
         <span><i className="pt ask" />perguntas</span><span><i className="pt auth" />autorizações</span><span><i className="pt err" />erros</span>
       </div>
       <div className="counter">
-        {["20 pedidos", "20 pedidos → 6 chegam ao principal", "20 pedidos → 6 em fila no bloco de foco", "20 pedidos → 2 decisões"].map((c, n) => (
-          <span key={n} className="rv" data-off={k !== n || !fired}>{n === 3 ? <><b>20 pedidos</b> → <b>2 decisões</b></> : c}</span>
+        {[...COUNTS, ""].map((c, n) => (
+          <span key={n} className="rv" data-off={k !== n}>{n === 4 ? <><b>20 pedidos</b> → <b>2 decisões</b></> : c}</span>
         ))}
       </div>
-      <p className="afoot rv" data-off={k < 3}>Nenhum dos dois é um chat para consultar. Eles organizam o que a tela mostra.</p>
+      <p className="afoot rv" data-off={k < 4}>Nenhum dos dois é um chat para consultar. Eles organizam o que a tela mostra.</p>
     </div>
   )
 }
@@ -251,16 +280,17 @@ function Edge({ a, b, label, off }: { a: N; b: N; label?: string; off: boolean }
   )
 }
 
-// two presses: the triage up to the orchestrators, then Pedro and the way back
-const GROUP: Record<string, number> = { a: 0, b: 0, c: 0, d: 0, e: 0, f: 1, g: 1, h: 1, i: 1 }
+// one press per step: lanes first, then the nodes in reading order, then the way back
+const GROUP: Record<string, number> = { a: 1, b: 1, c: 2, d: 3, e: 4, f: 5, g: 6, h: 7, i: 7 }
 
 function Uml({ k }: { k: number }) {
   const by = Object.fromEntries(NODES.map((n) => [n.id, n]))
   const W = 1440
+  const fresh = useContext(FreshCtx)
   return (
     <svg className="uml" viewBox={`0 0 ${W} ${LH * 4}`} role="img" aria-label="Diagrama de atividades da triagem, com quatro raias">
       {LANES.map((l, i) => (
-        <g key={l}>
+        <g key={l} className="lanein" data-still={!fresh} style={{ ["--i" as string]: i }}>
           <rect x="0" y={i * LH} width={W} height={LH} className="lane" />
           <text x="16" y={i * LH + 30} className="ll">{l}</text>
         </g>
@@ -385,6 +415,7 @@ export function Slide({ id, k }: { id: SlideId; k: number }) {
     <div className="slide" data-id={id}>
       {id === "persona" && <Persona k={k} />}
       {id === "tdah" && <Tdah k={k} />}
+      {id === "wall" && <Wall k={k} />}
       {id === "thesis" && <Thesis k={k} />}
       {id === "arch" && <Arch k={k} />}
       {id === "uml" && <Uml k={k} />}

@@ -171,11 +171,7 @@ O time financeiro pede a planilha de vendas toda semana e monta os gráficos à 
 4. Todos os testes da tela passam`
 
 const ASK_PLAN =
-  "Antes de escrever o plano, preciso entender o escopo da tela de relatórios. Primeira pergunta: quais gráficos devem entrar nesta entrega? O time financeiro pediu a visão mensal e a por região, mas também dá para incluir uma visão por produto, que exigiria uma agregação nova nos dados. Me diga qual você prefere."
-const ASK_PLAN2 =
-  "Anotado, mensal e por região. Segunda pergunta: a exportação em CSV entra nesta entrega ou fica para depois? O financeiro pediu de forma explícita, mas ela dobra os testes da tabela."
-const ASK_PLAN3 =
-  "Certo, o CSV entra. Faltam duas coisas e eu escrevo o plano: qual biblioteca de ícones usamos, e quantos agentes você quer em paralelo, 2, 4 ou 6? Sugiro Lucide, que o projeto já usa, e 4 agentes."
+  "Antes de escrever o plano, preciso de quatro respostas suas sobre a tela de relatórios.\n\n1. Quais gráficos entram nesta entrega? O time pediu o mensal e o por região, mas dá para incluir um por produto, que exigiria uma agregação nova nos dados.\n\n2. A exportação em CSV entra agora ou fica para depois? O financeiro pediu de forma explícita, mas ela dobra os testes da tabela.\n\n3. Qual biblioteca de ícones usamos? Sugiro Lucide, que o projeto já usa.\n\n4. Quantos agentes em paralelo, 2, 4 ou 6? Sugiro 4, uma parte por agente.\n\nPode responder tudo junto ou aos poucos."
 
 const COMMENTS =
   "A Marina deixou 3 comentários no PR #518. Colei o texto de cada um abaixo, na ordem em que aparecem.\n\n1. sales_table.py, linha 42: \"Essa formatação de moeda está duplicada aqui. Já existe um util para isso em utils/format.py. Dá para extrair e reaproveitar? Do jeito que está, qualquer ajuste de formato precisa ser feito em dois lugares.\"\n\n2. monthly_chart.py, linha 18: \"O gráfico não tem rótulo acessível. Leitor de tela só anuncia 'imagem'. Pode incluir um título e uma descrição com os totais?\"\n\n3. tests/test_reports.py: \"Por que o CSV não tem teste de arquivo vazio? Isso é requisito ou ficou de fora sem querer? Se for requisito, falta o teste.\""
@@ -253,10 +249,11 @@ export const FLOWS: FlowDef[] = [
   {
     era: "Fluxo 3 · Planejamento",
     entries: [
-      { side: "l", title: "Harness tradicional: uma pergunta de cada vez", line: "Cada pergunta interrompe o que Pedro fazia, e ele responde de memória, sem ver o que já decidiu.", ev: [{ t: "u", text: "Preciso de uma tela de relatórios para o financeiro: tabela de vendas, gráficos e CSV." }, { t: "a", who: "Agente de plano", text: ASK_PLAN }, { t: "u", text: "Mensal e por região." }, { t: "a", who: "Agente de plano", text: ASK_PLAN2 }, { t: "u", text: "Entra." }, { t: "a", who: "Agente de plano", text: ASK_PLAN3 }, { t: "u", text: "Lucide e 4 agentes." }] },
+      { side: "l", title: "Harness tradicional: quatro perguntas empilhadas", line: "Tudo chega de uma vez, em um parágrafo só. Pedro tem de reter as quatro decisões na cabeça para responder.", ev: [{ t: "u", text: "Preciso de uma tela de relatórios para o financeiro: tabela de vendas, gráficos e CSV." }, { t: "a", who: "Agente de plano", text: ASK_PLAN }, { t: "u", text: "1. Mensal e região. 2. CSV entra. 3. Lucide. 4. Quatro agentes." }] },
       { side: "l", title: "Depois, o plano em páginas de Markdown", line: "Pedro rola e relê para achar o que precisa decidir.", ev: [{ t: "a", who: "Agente de plano", text: "Plano escrito. Segue a versão completa:" }, { t: "md", src: PLAN_MD }] },
-      { side: "r", title: "Maestro: perguntas em lote", line: "Nada vem marcado: a recomendada traz o selo e o motivo. Pedro responde quando puder." },
-      { side: "r", title: "Pedro decide e vê como fica", line: "As respostas viram o resultado para o usuário e as partes do plano, como passos." },
+      { side: "r", title: "Maestro: uma pergunta de cada vez", line: "O agente pergunta tudo em lote, mas a interface mostra uma decisão por vez. Nada vem marcado: a recomendada traz o selo e o motivo." },
+      { side: "r", title: "Pedro decide e a próxima entra", line: "Só depois de decidir D1 aparece D2. A fila mostra onde Pedro está, e o que ele já decidiu fica registrado." },
+      { side: "r", title: "O resto da fila e como fica", line: "As respostas viram o resultado para o usuário e as partes do plano, como passos." },
     ],
   },
   {
