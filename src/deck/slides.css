@@ -160,3 +160,5 @@
 .traits span { gap: 8px; padding: 6px 14px 6px 11px; font-weight: 500; box-shadow: none; background: var(--accent-wash); color: var(--accent-ink); transition-delay: calc(var(--i) * 45ms); }
 .traits span[data-tone="violet"] { background: color-mix(in oklch, var(--c3) 14%, transparent); color: color-mix(in oklch, var(--c3) 70%, var(--fg)); }
 .traits span[data-off="true"] { transition-delay: 0s; }
+.uml .lli { color: var(--fg-3); }
+.uml .lli.me { color: var(--accent-ink); }

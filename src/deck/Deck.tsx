@@ -5,6 +5,7 @@ import { FlowLeft, FlowRight } from "./Flows"
 import { ACTS, EVO_K, REGIONS, ROWS, STEPS, type Step } from "./steps"
 import { Close } from "./Close"
 import { Harness, Slide, TDAH, type SlideId } from "./Slides"
+import { hl } from "./hl"
 import { FreshCtx, Layer, finishers } from "./ui"
 
 const N = STEPS.length
@@ -53,8 +54,8 @@ function Caption({ s }: { s: Step }) {
     x.title ? (
       <div className="cap" data-out={out} key={`${x.era}${x.title}${out}`}>
         <span className="era">{x.era}</span>
-        <h2>{x.title}</h2>
-        {x.line && <p>{x.line}</p>}
+        <h2>{hl(x.title)}</h2>
+        {x.line && <p>{hl(x.line)}</p>}
       </div>
     ) : null
   return (
@@ -140,7 +141,7 @@ export function Deck() {
           <Caption s={s} />
 
           <Layer on={s.scene === "hero"} className="hero">
-            <h1>Harness Otimizado para Desenvolvedores Neurodivergentes</h1>
+            <h1>Harness Otimizado para Desenvolvedores {hl("[[Neurodivergentes]]")}</h1>
             <p>Maestro: orquestração de dezenas de agentes de IA para quem tem TDAH, autismo ou altas habilidades</p>
             <footer>
               <small><b>Aluno</b> Clayton Fidelis</small>

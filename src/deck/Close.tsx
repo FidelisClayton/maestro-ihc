@@ -1,3 +1,4 @@
+import { hl } from "./hl"
 import { Glyph } from "./ui"
 
 const ITEMS = [
@@ -23,7 +24,7 @@ export function Close({ k }: { k: number }) {
   const app = k >= 2
   return (
     <>
-      <h1 className="rv" data-off={app}>A interface diz o estado.</h1>
+      <h1 className="rv" data-off={app}>A interface {hl("[[diz o estado]]")}.</h1>
       <ul>
         {ITEMS.map(([t, d], i) => (
           <li key={t} className="rv" data-off={k < 1 || app} style={{ transitionDelay: app ? "0ms" : `${i * 160}ms` }}><Glyph s="done" size={12} /><b>{t}</b><span>{d}</span></li>

@@ -1,8 +1,9 @@
 import {
-  AppWindow, ArrowDown, Check, MessageSquareOff, Timer, ArrowUp, BatteryLow, BellRing, Brain, CodeXml, Eye, Flag, FileText, Flame, Focus, HardDrive, Hourglass, KeyboardOff, LayoutDashboard, Loader, MessagesSquare, Moon, Network, Play, Radio, RotateCcw, ShieldCheck, Signpost, Split, Target, TriangleAlert, UserRound, Watch, type LucideIcon,
+  AppWindow, ArrowDown, Check, MessageSquareOff, Timer, ArrowUp, BatteryLow, BellRing, Brain, CodeXml, Eye, Flag, FileText, Flame, Focus, HardDrive, Hourglass, KeyboardOff, LayoutDashboard, Loader, MessagesSquare, Moon, Network, Play, Radio, RotateCcw, ShieldCheck, Signpost, Split, Target, TriangleAlert, UserRound, Watch, type LucideIcon, Bot, Workflow, User,
 } from "lucide-react"
 import { useContext } from "react"
 import { FreshCtx, Glyph, useClock } from "./ui"
+import { hl } from "./hl"
 import { Wall } from "./scenes/wall"
 import "./slides.css"
 
@@ -50,7 +51,7 @@ function Persona({ k }: { k: number }) {
       </div>)}
       {row(4, 0, LayoutDashboard, "Modelo mental esperado", "Um painel de CI e uma caixa de entrada, não um chat que ele precisa consultar.")}
       {row(5, 0, Moon, "Como Pedro se sente no fim do dia", <>
-        Às 18h, os agentes trabalharam muito e nenhuma tarefa foi entregue.
+        Às 18h, os agentes trabalharam muito e {hl("[[!nenhuma tarefa foi entregue]]")}.
         <Chips items={["Frustrado: começou muito e entregou pouco", "Mente extremamente cansada", "Burnouts frequentes"]} off={k < 5} icons={[BatteryLow, Brain, Flame]} />
       </>, "calm")}
     </dl>
@@ -246,6 +247,7 @@ function Arch({ k }: { k: number }) {
 
 type N = { id: string; lane: number; col: number; t: string; kind?: "start" | "end" | "choice" | "pedro" }
 const LANES = ["Agente", "Orq. da tarefa", "Orq. principal", "Pedro"]
+const LANE_ICONS = [Bot, Workflow, Network, User]
 const NODES: N[] = [
   { id: "a", lane: 0, col: 0, t: "Tem uma dúvida", kind: "start" },
   { id: "b", lane: 1, col: 1, t: "Recebe o pedido" },
@@ -292,7 +294,8 @@ function Uml({ k }: { k: number }) {
       {LANES.map((l, i) => (
         <g key={l} className="lanein" data-still={!fresh} style={{ ["--i" as string]: i }}>
           <rect x="0" y={i * LH} width={W} height={LH} className="lane" />
-          <text x="16" y={i * LH + 30} className="ll">{l}</text>
+          {(() => { const Icon = LANE_ICONS[i]; return <Icon x={16} y={i * LH + 13} width={22} height={22} className={i === 3 ? "lli me" : "lli"} aria-hidden /> })()}
+          <text x="48" y={i * LH + 30} className="ll">{l}</text>
         </g>
       ))}
       {EDGES.map(([a, b, l]) => <Edge key={a + b} a={by[a]} b={by[b]} label={l} off={k < Math.max(GROUP[a], GROUP[b])} />)}

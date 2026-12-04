@@ -224,8 +224,8 @@ export const FLOWS: FlowDef[] = [
     era: "Extra · Como está a tarefa?",
     entries: [
       { side: "l", title: "Harness tradicional: Pedro pergunta", line: "A resposta chega como um bloco de texto.", ev: [{ t: "u", text: "Como está a tarefa do login?" }, { t: "a", who: "Agente · 10:55", text: STATUS, dim: 1, tag: "desatualizada" }] },
-      { side: "l", title: "Passam minutos e a resposta já está velha", line: "Pedro pergunta de novo e espera outra resposta.", ev: [{ t: "wait", ms: 700 }, { t: "note", text: "11:02 · Os 14 testes passaram depois desta resposta. Pedro leu um estado que já não existe." }, { t: "u", text: "E agora, já terminou?" }, { t: "a", who: "Agente · 11:03", text: "Vou verificar com o agente que roda os testes e já te respondo…" }] },
-      { side: "r", title: "Maestro: ninguém precisa perguntar", line: "O golfo de avaliação fecha: o painel se atualiza sozinho." },
+      { side: "l", title: "Passam minutos e a resposta já está [[!velha]]", line: "Pedro pergunta de novo e espera outra resposta.", ev: [{ t: "wait", ms: 700 }, { t: "note", text: "11:02 · Os 14 testes passaram depois desta resposta. Pedro leu um estado que já não existe." }, { t: "u", text: "E agora, já terminou?" }, { t: "a", who: "Agente · 11:03", text: "Vou verificar com o agente que roda os testes e já te respondo…" }] },
+      { side: "r", title: "Maestro: [[ninguém precisa perguntar]]", line: "O golfo de avaliação fecha: o painel se atualiza sozinho." },
     ],
   },
   {
@@ -233,7 +233,7 @@ export const FLOWS: FlowDef[] = [
     entries: [
       { side: "l", title: "Harness tradicional: uma pergunta em prosa", line: "As opções vêm escondidas no meio do parágrafo.", ev: [{ t: "a", who: "Agente 1", text: ASK1 }] },
       { side: "l", title: "Outro agente pergunta o mesmo", line: "Pedro ainda nem respondeu à primeira.", ev: [{ t: "a", who: "Agente 3 · interrompe", text: ASK3 }] },
-      { side: "r", title: "Maestro: um cartão para as duas perguntas", line: "Pedidos iguais viram uma decisão, com todo o contexto no mesmo lugar." },
+      { side: "r", title: "Maestro: [[um cartão]] para as duas perguntas", line: "Pedidos iguais viram uma decisão, com todo o contexto no mesmo lugar." },
       { side: "r", title: "Uma tecla decide", line: "A escolha é de Pedro. O cartão fecha e deixa o registro da decisão." },
     ],
   },
@@ -242,7 +242,7 @@ export const FLOWS: FlowDef[] = [
     entries: [
       { side: "l", title: "Harness tradicional: prosa e o arquivo inteiro", line: "Para saber o que mudou, Pedro precisa ler tudo.", ev: [{ t: "u", text: "Terminou o bug de login?" }, { t: "a", who: "Agente 1", text: FIX }, { t: "code", file: "auth/session.py", src: SESSION_PY }] },
       { side: "l", title: "E a saída crua dos testes", line: "Para confirmar, mais uma tela de texto.", ev: [{ t: "u", text: "Rodou os testes?" }, { t: "a", who: "Agente 2", text: "Rodei. Segue a saída completa do pytest:" }, { t: "log", src: PYTEST }] },
-      { side: "r", title: "Maestro: conclusão primeiro", line: "Só as linhas que mudaram, em diff." },
+      { side: "r", title: "Maestro: [[conclusão primeiro]]", line: "Só as linhas que mudaram, em diff." },
       { side: "r", title: "O fluxo e o resultado, em desenho", line: "Signos visuais no lugar do parágrafo: menos ambiguidade da linguagem natural." },
     ],
   },
@@ -251,7 +251,7 @@ export const FLOWS: FlowDef[] = [
     entries: [
       { side: "l", title: "Harness tradicional: quatro perguntas empilhadas", line: "Tudo chega de uma vez, em um parágrafo só. Pedro tem de reter as quatro decisões na cabeça para responder.", ev: [{ t: "u", text: "Preciso de uma tela de relatórios para o financeiro: tabela de vendas, gráficos e CSV." }, { t: "a", who: "Agente de plano", text: ASK_PLAN }, { t: "u", text: "1. Mensal e região. 2. CSV entra. 3. Lucide. 4. Quatro agentes." }] },
       { side: "l", title: "Depois, o plano em páginas de Markdown", line: "Pedro rola e relê para achar o que precisa decidir.", ev: [{ t: "a", who: "Agente de plano", text: "Plano escrito. Segue a versão completa:" }, { t: "md", src: PLAN_MD }] },
-      { side: "r", title: "Maestro: uma pergunta de cada vez", line: "O agente pergunta tudo em lote, mas a interface mostra uma decisão por vez. Nada vem marcado: a recomendada traz o selo e o motivo." },
+      { side: "r", title: "Maestro: [[uma pergunta de cada vez]]", line: "O agente pergunta tudo em lote, mas a interface mostra uma decisão por vez. Nada vem marcado: a recomendada traz o selo e o motivo." },
       { side: "r", title: "Pedro decide e a próxima entra", line: "Só depois de decidir D1 aparece D2. A fila mostra onde Pedro está, e o que ele já decidiu fica registrado." },
       { side: "r", title: "O resto da fila e como fica", line: "As respostas viram o resultado para o usuário e as partes do plano, como passos." },
     ],

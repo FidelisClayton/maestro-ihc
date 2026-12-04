@@ -474,3 +474,9 @@ kbd { font-size: 15px; }
 }
 @keyframes grid-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-32px, -24px, 0); } }
 @keyframes grid-drift-far { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(48px, 32px, 0) scale(1.02); } }
+
+/* Highlighted key word (hl.tsx): colour only, so the line reads the same without it. */
+.hl { text-decoration: underline 2px; text-decoration-color: color-mix(in oklch, currentColor 35%, transparent); text-underline-offset: 0.18em; }
+.hl-a { color: var(--accent-ink); }
+.hl-x { color: var(--del); }
+.hl-ok { color: var(--working); }
