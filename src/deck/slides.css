@@ -162,3 +162,9 @@
 .traits span[data-off="true"] { transition-delay: 0s; }
 .uml .lli { color: var(--fg-3); }
 .uml .lli.me { color: var(--accent-ink); }
+
+/* Harness callouts: pop with a slight overshoot, accelerating cadence (delays set inline). */
+@media (prefers-reduced-motion: no-preference) {
+  .harness .pop { transition-property: opacity, scale, translate; transition-duration: 220ms, 460ms, 460ms; transition-timing-function: var(--ease-out), cubic-bezier(0.34, 1.56, 0.64, 1), cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: center; }
+  .harness .pop[data-off="true"] { scale: 0.82; }
+}

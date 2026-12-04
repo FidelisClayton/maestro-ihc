@@ -441,6 +441,9 @@ const TITLES = [
 ]
 const AGO = ["agora", "2 min", "5 min", "12 min", "31 min", "1 h", "2 h", "ontem", "ontem", "2 d"]
 
+// Callouts pop in one after another; the gaps shrink so the pile-up accelerates.
+const POP = [0, 420, 740, 980, 1160, 1300]
+
 export function Harness({ k }: { k: number }) {
   // press 1 shows the grey blocks, then the sidebar replaces them after a beat
   const t = useClock(k, k === 0 ? 1100 : 0)
@@ -489,14 +492,14 @@ export function Harness({ k }: { k: number }) {
       </main>
       <svg className="mlines" viewBox="0 0 1120 664" aria-hidden>
         {marks.map(([, , t, , [x1, y1, x2, y2]], i) => (
-          <g key={t} className="rv" data-off={k < 2} style={{ ["--i" as string]: i * 3 + 1 }}>
+          <g key={t} className="rv pop" data-off={k < 2} style={{ ["--i" as string]: i * 3 + 1, transitionDelay: k >= 2 ? `${POP[i] + 80}ms` : undefined }}>
             <path d={`M${x1} ${y1}L${x2} ${y2}`} pathLength={1} />
             <circle cx={x2} cy={y2} r="3.5" />
           </g>
         ))}
       </svg>
       {marks.map(([x, y, t, l], i) => (
-        <div key={t} className="mark rv" data-off={k < 2} style={{ insetInlineStart: x, insetBlockStart: y, ["--i" as string]: i * 3 }}>
+        <div key={t} className="mark rv pop" data-off={k < 2} style={{ insetInlineStart: x, insetBlockStart: y, ["--i" as string]: i * 3, transitionDelay: k >= 2 ? `${POP[i]}ms` : undefined }}>
           <b>{t}</b>
           <small>{l}</small>
         </div>
