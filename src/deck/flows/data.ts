@@ -225,7 +225,7 @@ Fluxo concluído com sucesso (2 min 41 s)`
 
 export const FLOWS: FlowDef[] = [
   {
-    era: "Fluxo 1 · Como está a tarefa?",
+    era: "Extra · Como está a tarefa?",
     entries: [
       { side: "l", title: "Harness tradicional: Pedro pergunta", line: "A resposta chega como um bloco de texto.", ev: [{ t: "u", text: "Como está a tarefa do login?" }, { t: "a", who: "Agente · 10:55", text: STATUS, dim: 1, tag: "desatualizada" }] },
       { side: "l", title: "Passam minutos e a resposta já está velha", line: "Pedro pergunta de novo e espera outra resposta.", ev: [{ t: "wait", ms: 700 }, { t: "note", text: "11:02 · Os 14 testes passaram depois desta resposta. Pedro leu um estado que já não existe." }, { t: "u", text: "E agora, já terminou?" }, { t: "a", who: "Agente · 11:03", text: "Vou verificar com o agente que roda os testes e já te respondo…" }] },
@@ -233,7 +233,7 @@ export const FLOWS: FlowDef[] = [
     ],
   },
   {
-    era: "Fluxo 2 · Decisão",
+    era: "Fluxo 1 · Decisão",
     entries: [
       { side: "l", title: "Harness tradicional: uma pergunta em prosa", line: "As opções vêm escondidas no meio do parágrafo.", ev: [{ t: "a", who: "Agente 1", text: ASK1 }] },
       { side: "l", title: "Outro agente pergunta o mesmo", line: "Pedro ainda nem respondeu à primeira.", ev: [{ t: "a", who: "Agente 3 · interrompe", text: ASK3 }] },
@@ -242,7 +242,7 @@ export const FLOWS: FlowDef[] = [
     ],
   },
   {
-    era: "Fluxo 3 · Correção do bug",
+    era: "Fluxo 2 · Correção do bug",
     entries: [
       { side: "l", title: "Harness tradicional: prosa e o arquivo inteiro", line: "Para saber o que mudou, Pedro precisa ler tudo.", ev: [{ t: "u", text: "Terminou o bug de login?" }, { t: "a", who: "Agente 1", text: FIX }, { t: "code", file: "auth/session.py", src: SESSION_PY }] },
       { side: "l", title: "E a saída crua dos testes", line: "Para confirmar, mais uma tela de texto.", ev: [{ t: "u", text: "Rodou os testes?" }, { t: "a", who: "Agente 2", text: "Rodei. Segue a saída completa do pytest:" }, { t: "log", src: PYTEST }] },
@@ -251,17 +251,16 @@ export const FLOWS: FlowDef[] = [
     ],
   },
   {
-    era: "Fluxo 4 · Planejamento",
+    era: "Fluxo 3 · Planejamento",
     entries: [
-      { side: "l", title: "Harness tradicional: uma pergunta de cada vez", line: "Cada pergunta interrompe o que Pedro fazia.", ev: [{ t: "u", text: "Preciso de uma tela de relatórios para o financeiro: tabela de vendas, gráficos e CSV." }, { t: "a", who: "Agente de plano", text: ASK_PLAN }] },
-      { side: "l", title: "E mais perguntas, em sequência", line: "Pedro responde de memória, sem ver o que já decidiu.", ev: [{ t: "u", text: "Mensal e por região." }, { t: "a", who: "Agente de plano", text: ASK_PLAN2 }, { t: "u", text: "Entra." }, { t: "a", who: "Agente de plano", text: ASK_PLAN3 }, { t: "u", text: "Lucide e 4 agentes." }] },
+      { side: "l", title: "Harness tradicional: uma pergunta de cada vez", line: "Cada pergunta interrompe o que Pedro fazia, e ele responde de memória, sem ver o que já decidiu.", ev: [{ t: "u", text: "Preciso de uma tela de relatórios para o financeiro: tabela de vendas, gráficos e CSV." }, { t: "a", who: "Agente de plano", text: ASK_PLAN }, { t: "u", text: "Mensal e por região." }, { t: "a", who: "Agente de plano", text: ASK_PLAN2 }, { t: "u", text: "Entra." }, { t: "a", who: "Agente de plano", text: ASK_PLAN3 }, { t: "u", text: "Lucide e 4 agentes." }] },
       { side: "l", title: "Depois, o plano em páginas de Markdown", line: "Pedro rola e relê para achar o que precisa decidir.", ev: [{ t: "a", who: "Agente de plano", text: "Plano escrito. Segue a versão completa:" }, { t: "md", src: PLAN_MD }] },
       { side: "r", title: "Maestro: perguntas em lote", line: "Nada vem marcado: a recomendada traz o selo e o motivo. Pedro responde quando puder." },
       { side: "r", title: "Pedro decide e vê como fica", line: "As respostas viram o resultado para o usuário e as partes do plano, como passos." },
     ],
   },
   {
-    era: "Fluxo 5 · Revisão do PR",
+    era: "Extra · Revisão do PR",
     entries: [
       { side: "l", title: "Harness tradicional: comentários colados", line: "Cada comentário vira um parágrafo, sem dono nem estado.", ev: [{ t: "u", text: "O que a Marina comentou no PR #518?" }, { t: "a", who: "Agente", text: COMMENTS }] },
       { side: "l", title: "E o log do CI despejado no chat", line: "Para saber se passou, Pedro procura a última linha.", ev: [{ t: "u", text: "E o CI, passou?" }, { t: "a", who: "Agente", text: "Passou. Segue o log completo da execução:" }, { t: "log", src: CI_LOG }] },

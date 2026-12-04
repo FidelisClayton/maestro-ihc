@@ -20,16 +20,17 @@ const Chips = ({ items, off, icons }: { items: string[]; off: boolean; icons?: L
 const TRAITS = ["memória de trabalho", "interrupções", "hiperfoco", "cegueira temporal", "dificuldade de finalizar", "paralisia de decisão", "busca por complexidade"]
 
 function Persona({ k }: { k: number }) {
-  const row = (i: number, Ico: LucideIcon, label: string, body: React.ReactNode, cls = "") => (
-    <div key={label} className={`prow rv ${cls}`} data-off={k < i}>
+  // rows appear in three presses: g is the press that reveals the row, i its place in the stagger
+  const row = (g: number, i: number, Ico: LucideIcon, label: string, body: React.ReactNode, cls = "") => (
+    <div key={label} className={`prow rv ${cls}`} data-off={k < g} style={{ ["--i" as string]: i * 3 }}>
       <dt><Ico size={20} strokeWidth={1.6} />{label}</dt>
       <dd>{body}</dd>
     </div>
   )
   return (
     <dl className="persona">
-      {row(0, UserRound, "Perfil", <>29 anos<Chips items={["TDAH", "altas habilidades"]} off={k < 0} /></>)}
-      {row(1, CodeXml, "Conhecimento", <>
+      {row(0, 0, UserRound, "Perfil", <>29 anos<Chips items={["TDAH", "altas habilidades"]} off={k < 0} /></>)}
+      {row(0, 1, CodeXml, "Conhecimento", <>
         Domina o código e domina desenvolvimento agêntico.
         <div className="bars">
           {[["Código", 95], ["Desenvolvimento agêntico", 90]].map(([l, v]) => (
@@ -37,12 +38,12 @@ function Persona({ k }: { k: number }) {
           ))}
         </div>
       </>)}
-      {row(2, Target, "Necessidades", "Entender o panorama geral do seu trabalho sem precisar ler páginas e mais páginas de texto.")}
-      {row(3, TriangleAlert, "Dificuldades", <Chips items={TRAITS} off={k < 3} />)}
-      {row(4, LayoutDashboard, "Modelo mental esperado", "Um painel de CI e uma caixa de entrada, não um chat que ele precisa consultar.")}
-      {row(5, Moon, "Como Pedro se sente no fim do dia", <>
+      {row(1, 0, Target, "Necessidades", "Entender o panorama geral do seu trabalho sem precisar ler páginas e mais páginas de texto.")}
+      {row(1, 1, TriangleAlert, "Dificuldades", <Chips items={TRAITS} off={k < 1} />)}
+      {row(1, 2, LayoutDashboard, "Modelo mental esperado", "Um painel de CI e uma caixa de entrada, não um chat que ele precisa consultar.")}
+      {row(2, 0, Moon, "Como Pedro se sente no fim do dia", <>
         Às 18h, os agentes trabalharam muito e nenhuma tarefa foi entregue.
-        <Chips items={["Frustrado: começou muito e entregou pouco", "Mente extremamente cansada", "Burnouts frequentes"]} off={k < 5} icons={[BatteryLow, Brain, Flame]} />
+        <Chips items={["Frustrado: começou muito e entregou pouco", "Mente extremamente cansada", "Burnouts frequentes"]} off={k < 2} icons={[BatteryLow, Brain, Flame]} />
       </>, "calm")}
     </dl>
   )
@@ -60,11 +61,14 @@ export const TDAH: [LucideIcon, string, string][] = [
   [FileText, "Sobrecarga com excesso de texto", "Paredes de texto exigem a memória que já está no limite."],
 ]
 
+/** Press that reveals each limitation: 1–2, 3–5, then the "e também" four. */
+const TDAH_GROUP = [0, 0, 1, 1, 1, 2, 2, 2, 2]
+
 function Tdah({ k }: { k: number }) {
   return (
     <div className="tdah">
       {TDAH.map(([Ico, t, d], i) => (
-        <section key={t} {...rv(k < Math.min(i, 5), i < 5 ? 0 : i - 5)}>
+        <section key={t} {...rv(k < TDAH_GROUP[i], i - [0, 0, 2, 2, 2, 5, 5, 5, 5][i])}>
           <span className="tico"><Ico size={28} strokeWidth={1.6} /></span>
           <h3>{t}</h3>
           <p>{d}</p>
@@ -79,16 +83,16 @@ function Thesis({ k }: { k: number }) {
     <div className="thesis">
       <p className="tline">Para retomar o contexto, Pedro olha a tela. Não precisa perguntar a um agente o que aconteceu.</p>
       <div className="tpair">
-        <article className="rv" data-off={k < 1}>
+        <article className="rv" data-off={k < 0}>
           <h3><span className="tico"><Eye size={28} strokeWidth={1.6} /></span>Olhar</h3>
           <p>Estado sempre visível na tela.</p>
           <ul className="mock">
-            <li {...rv(k < 1, 2)}><Glyph s="working" size={12} />Tela de relatórios<small>3 agentes trabalhando</small></li>
-            <li {...rv(k < 1, 3)}><Glyph s="waiting" size={12} />Bug de login<small>espera você</small></li>
-            <li {...rv(k < 1, 4)}><Glyph s="done" size={12} />Exportar CSV<small>pronto</small></li>
+            <li {...rv(k < 0, 2)}><Glyph s="working" size={12} />Tela de relatórios<small>3 agentes trabalhando</small></li>
+            <li {...rv(k < 0, 3)}><Glyph s="waiting" size={12} />Bug de login<small>espera você</small></li>
+            <li {...rv(k < 0, 4)}><Glyph s="done" size={12} />Exportar CSV<small>pronto</small></li>
           </ul>
         </article>
-        <article className="dim rv" data-off={k < 2}>
+        <article className="dim rv" data-off={k < 0} style={{ ["--i" as string]: 6 }}>
           <h3><span className="tico"><MessageSquareOff size={28} strokeWidth={1.6} /></span>Perguntar</h3>
           <p>Nenhuma conversa para saber o que houve.</p>
           <div className="mock chat">
@@ -97,7 +101,7 @@ function Thesis({ k }: { k: number }) {
           </div>
         </article>
       </div>
-      <p className="tclose rv" data-off={k < 3}><Brain size={30} strokeWidth={1.5} />A interface faz o papel da memória de trabalho.</p>
+      <p className="tclose rv" data-off={k < 1}><Brain size={30} strokeWidth={1.5} />A interface faz o papel da memória de trabalho.</p>
     </div>
   )
 }
@@ -113,15 +117,16 @@ const PEDRO = (s: number): [number, number] => [1336 + (s % 2) * 24, 330 + Math.
 const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3)
 const lerp = (a: [number, number], b: [number, number], e: number): [number, number] => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]
 const KIND = (p: number) => (p % 7 === 3 ? "err" : p % 3 === 0 ? "auth" : "ask")
-const ARCH_END = [0, 1600, 2000, 1400, 1500]
+const ARCH_END = [2300, 2000, 1400, 1500]
+const FIRE = 700 // the agents are on screen before the first request leaves
 
 /** Where particle p is at step k, t ms in: [x, y, opacity, burst progress]. */
-function spot(p: number, k: number, t: number): [number, number, number, number] | null {
+function spot(p: number, step: number, t: number): [number, number, number, number] | null {
+  const k = step + 1 // the particle choreography counts from the first agent appearing
   const s = SURV_P.indexOf(p)
   const O: [number, number] = [190, AY(p % 10)]
-  if (k < 1) return null
   if (k === 1) {
-    const d = t - p * 45
+    const d = t - FIRE - p * 45
     return d < 0 ? null : [...lerp(O, POOL(p), ease(d / 650)), 1, 0]
   }
   if (k === 2) {
@@ -146,42 +151,43 @@ const BULLETS_M = ["Mostra onde focar e a visão do dia", "Decide quando cada pe
 
 function Arch({ k }: { k: number }) {
   const t = useClock(k, ARCH_END[k] ?? 0)
-  const emit = (i: number) => k >= 1 && [0, 1, 2, 4, 5, 7, 8, 9].includes(i)
+  const fired = k > 0 || t >= FIRE
+  const emit = (i: number) => fired && [0, 1, 2, 4, 5, 7, 8, 9].includes(i)
   return (
     <div className="arch">
       <svg className="aedges" viewBox="0 0 1440 640" aria-hidden>
-        <g className="rv" data-off={k < 3}><path d="M640 235H786" /><path className="head" d="M778 230L786 235L778 240" /></g>
-        <g className="rv" data-off={k < 4}><path d="M1100 235H1236" /><path className="head" d="M1228 230L1236 235L1228 240" /></g>
+        <g className="rv" data-off={k < 2}><path d="M640 235H786" /><path className="head" d="M778 230L786 235L778 240" /></g>
+        <g className="rv" data-off={k < 3}><path d="M1100 235H1236" /><path className="head" d="M1228 230L1236 235L1228 240" /></g>
       </svg>
-      <span className="elab rv" data-off={k < 3} style={{ insetInlineStart: 640, insetBlockStart: 186 }}>filtra</span>
-      <span className="elab two rv" data-off={k < 4} style={{ insetInlineStart: 1100, insetBlockStart: 178 }}>escolhe o<br />momento</span>
+      <span className="elab rv" data-off={k < 2} style={{ insetInlineStart: 640, insetBlockStart: 186 }}>filtra</span>
+      <span className="elab two rv" data-off={k < 3} style={{ insetInlineStart: 1100, insetBlockStart: 178 }}>escolhe o<br />momento</span>
 
       {Array.from({ length: 10 }, (_, i) => (
-        <div key={i} className="anode rv" data-off={k < 0} style={{ insetBlockStart: 30 + i * 41, ["--i" as string]: i }}>
+        <div key={i} className="anode rv" data-off={false} style={{ insetBlockStart: 30 + i * 41, ["--i" as string]: i }}>
           <Glyph s={emit(i) ? "waiting" : "working"} size={12} />Agente {i + 1}
         </div>
       ))}
 
-      <section className="abox" data-ghost={k < 2} data-off={k < 1} style={{ insetInlineStart: 330, inlineSize: 310 }}>
-        <div className="rv" data-off={k < 2}>
+      <section className="abox" data-ghost={k < 1} data-off={!fired} style={{ insetInlineStart: 330, inlineSize: 310 }}>
+        <div className="rv" data-off={k < 1}>
           <h3>Orquestrador da tarefa</h3>
           <small>um por tarefa</small>
           <ul>{BULLETS_T.map((b) => <li key={b}>{b}</li>)}</ul>
         </div>
       </section>
 
-      <section className="abox" data-off={k < 3} style={{ insetInlineStart: 790, inlineSize: 310 }}>
+      <section className="abox" data-off={k < 2} style={{ insetInlineStart: 790, inlineSize: 310 }}>
         <h3>Orquestrador principal</h3>
         <small>um acima de todas as tarefas</small>
         <ul>{BULLETS_M.map((b) => <li key={b}>{b}</li>)}</ul>
         <div className="queue"><Timer size={14} strokeWidth={1.8} />bloco de foco</div>
       </section>
 
-      <section className="abox pedro" data-off={k < 4} style={{ insetInlineStart: 1236, inlineSize: 204 }}>
+      <section className="abox pedro" data-off={k < 3} style={{ insetInlineStart: 1236, inlineSize: 204 }}>
         <h3><UserRound size={20} strokeWidth={1.7} />Pedro</h3>
         <small>um cartão visual por decisão, responde por atalho</small>
         {["Qual biblioteca de gráficos?", "CSV vazio precisa de teste?"].map((c, i) => (
-          <div key={c} className="dcard2 rv" data-off={k < 4} style={{ ["--i" as string]: 14 + i * 5 }}><kbd>{i + 1}</kbd>{c}</div>
+          <div key={c} className="dcard2 rv" data-off={k < 3} style={{ ["--i" as string]: 14 + i * 5 }}><kbd>{i + 1}</kbd>{c}</div>
         ))}
       </section>
 
@@ -196,15 +202,15 @@ function Arch({ k }: { k: number }) {
         )
       })}
 
-      <div className="legend rv" data-off={k < 1}>
+      <div className="legend rv" data-off={!fired}>
         <span><i className="pt ask" />perguntas</span><span><i className="pt auth" />autorizações</span><span><i className="pt err" />erros</span>
       </div>
       <div className="counter">
-        {["", "20 pedidos", "20 pedidos → 6 chegam ao principal", "20 pedidos → 6 em fila no bloco de foco", "20 pedidos → 2 decisões"].map((c, n) => n > 0 && (
-          <span key={n} className="rv" data-off={k !== n}>{n === 4 ? <><b>20 pedidos</b> → <b>2 decisões</b></> : c}</span>
+        {["20 pedidos", "20 pedidos → 6 chegam ao principal", "20 pedidos → 6 em fila no bloco de foco", "20 pedidos → 2 decisões"].map((c, n) => (
+          <span key={n} className="rv" data-off={k !== n || !fired}>{n === 3 ? <><b>20 pedidos</b> → <b>2 decisões</b></> : c}</span>
         ))}
       </div>
-      <p className="afoot rv" data-off={k < 4}>Nenhum dos dois é um chat para consultar. Eles organizam o que a tela mostra.</p>
+      <p className="afoot rv" data-off={k < 3}>Nenhum dos dois é um chat para consultar. Eles organizam o que a tela mostra.</p>
     </div>
   )
 }
@@ -245,7 +251,8 @@ function Edge({ a, b, label, off }: { a: N; b: N; label?: string; off: boolean }
   )
 }
 
-const GROUP: Record<string, number> = { a: 0, b: 0, c: 0, d: 1, e: 1, f: 2, g: 2, h: 3, i: 3 }
+// two presses: the triage up to the orchestrators, then Pedro and the way back
+const GROUP: Record<string, number> = { a: 0, b: 0, c: 0, d: 0, e: 0, f: 1, g: 1, h: 1, i: 1 }
 
 function Uml({ k }: { k: number }) {
   const by = Object.fromEntries(NODES.map((n) => [n.id, n]))
@@ -305,7 +312,7 @@ function Paradigm({ k }: { k: number }) {
     <div className="two">
       <div className="pcol">
         {PARADIGMS.map(([Ico, t, d, lv, tag], i) => (
-          <article key={t} className="pcard rv" data-off={k < i}>
+          <article key={t} className="pcard rv" data-off={k < 0} style={{ ["--i" as string]: i * 3 }}>
             <Ico size={30} strokeWidth={1.5} />
             <div>
               <h3>{t}<em>{tag}</em></h3>
@@ -317,7 +324,7 @@ function Paradigm({ k }: { k: number }) {
       </div>
       <div className="pcol">
         {LENSES.map(([Ico, t, d], i) => (
-          <article key={t} className="pcard lens rv" data-off={k < 3 + i}>
+          <article key={t} className="pcard lens rv" data-off={k < 0} style={{ ["--i" as string]: 9 + i * 3 }}>
             <Ico size={30} strokeWidth={1.5} />
             <div><h3>{t}</h3><p>{d}</p></div>
           </article>
@@ -352,7 +359,7 @@ function Data({ k }: { k: number }) {
         </ul>
         <small className="hint">Seta: o sentido em que o número deve ir.</small>
       </section>
-      <section {...rv(k < 1)}>
+      <section {...rv(k < 0, 6)}>
         <h3>Como melhora a experiência</h3>
         <div className="cause">
           <p><b>Tempo até decidir e decisões reabertas caem</b></p>
@@ -363,10 +370,10 @@ function Data({ k }: { k: number }) {
           <p className="then"><TriangleAlert size={16} strokeWidth={1.8} />o painel não diz o estado</p>
         </div>
       </section>
-      <section {...rv(k < 2)}>
+      <section {...rv(k < 1)}>
         <h3>Cuidados éticos</h3>
         <ul>
-          {CARE.map(([Ico, t], i) => <li key={t} {...rv(k < 2, i + 1)}><Ico size={20} strokeWidth={1.6} />{t}</li>)}
+          {CARE.map(([Ico, t], i) => <li key={t} {...rv(k < 1, i + 1)}><Ico size={20} strokeWidth={1.6} />{t}</li>)}
         </ul>
       </section>
     </div>
@@ -401,6 +408,9 @@ const TITLES = [
 const AGO = ["agora", "2 min", "5 min", "12 min", "31 min", "1 h", "2 h", "ontem", "ontem", "2 d"]
 
 export function Harness({ k }: { k: number }) {
+  // press 1 shows the grey blocks, then the sidebar replaces them after a beat
+  const t = useClock(k, k === 0 ? 1100 : 0)
+  const side = k > 0 || t >= 600
   const bar = (key: string, x: number, y: number, w: number, h: number, on: boolean) => (
     <i key={key} className="sk" data-on={on} style={{ insetInlineStart: x, insetBlockStart: y, inlineSize: w, blockSize: h }} />
   )
@@ -417,13 +427,13 @@ export function Harness({ k }: { k: number }) {
       <aside className="hside">
         {PROJ.map((pj, g) => (
           <div key={pj}>
-            <h5 {...rv(k < 1, g * 9)}>{pj}</h5>
+            <h5 {...rv(!side, g * 9)}>{pj}</h5>
             {TITLES.slice(g * 9, g * 9 + 9).map((t, j) => {
               const i = g * 9 + j
               const unread = i % 5 === 2 || i % 7 === 0
               const spin = i % 11 === 4
               return (
-                <div key={t} className="hrow rv" data-off={k < 1} style={{ ["--i" as string]: i }}>
+                <div key={t} className="hrow rv" data-off={!side} style={{ ["--i" as string]: i }}>
                   <span className="hs">{spin ? <Loader size={12} className="spin" /> : unread ? <b className="udot" /> : null}</span>
                   <span className="ht">{t}</span>
                   <small>{AGO[i % 10]}</small>
@@ -432,27 +442,27 @@ export function Harness({ k }: { k: number }) {
             })}
           </div>
         ))}
-        {Array.from({ length: 14 }, (_, i) => bar("s" + i, 16, 18 + i * 28, 90 + ((i * 53) % 170), 10, k < 1))}
+        {Array.from({ length: 14 }, (_, i) => bar("s" + i, 16, 18 + i * 28, 90 + ((i * 53) % 170), 10, !side))}
       </aside>
       <main className="hmain">
-        <h2 {...rv(k < 2)}>O que vamos construir?</h2>
-        <div className="composer rv" data-off={k < 2}>
+        <h2 {...rv(k < 1)}>O que vamos construir?</h2>
+        <div className="composer rv" data-off={k < 1}>
           <span>Peça algo ao agente…</span>
           <button tabIndex={-1} aria-hidden><ArrowUp size={16} /></button>
         </div>
-        {bar("ct", 280, 232, 230, 22, k < 2)}
-        {bar("c", 75, 285, 640, 110, k < 2)}
+        {bar("ct", 280, 232, 230, 22, k < 1)}
+        {bar("c", 75, 285, 640, 110, k < 1)}
       </main>
       <svg className="mlines" viewBox="0 0 1120 664" aria-hidden>
         {marks.map(([, , t, , [x1, y1, x2, y2]], i) => (
-          <g key={t} className="rv" data-off={k < 3} style={{ ["--i" as string]: i * 3 + 1 }}>
+          <g key={t} className="rv" data-off={k < 2} style={{ ["--i" as string]: i * 3 + 1 }}>
             <path d={`M${x1} ${y1}L${x2} ${y2}`} pathLength={1} />
             <circle cx={x2} cy={y2} r="3.5" />
           </g>
         ))}
       </svg>
       {marks.map(([x, y, t, l], i) => (
-        <div key={t} className="mark rv" data-off={k < 3} style={{ insetInlineStart: x, insetBlockStart: y, ["--i" as string]: i * 3 }}>
+        <div key={t} className="mark rv" data-off={k < 2} style={{ insetInlineStart: x, insetBlockStart: y, ["--i" as string]: i * 3 }}>
           <b>{t}</b>
           <small>{l}</small>
         </div>

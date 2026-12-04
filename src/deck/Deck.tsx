@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Evolution } from "./Evolution"
 import { AppTour } from "./AppTour"
 import { FlowLeft, FlowRight } from "./Flows"
-import { ACTS, CLOSE_K, REGIONS, STEPS, type Step } from "./steps"
+import { ACTS, CLOSE_K, EVO_K, REGIONS, STEPS, type Step } from "./steps"
 import { Harness, Slide, TDAH, type SlideId } from "./Slides"
 import { FreshCtx, Glyph, Layer, finishers } from "./ui"
 
@@ -122,7 +122,7 @@ export function Deck() {
     lastSlide.current = s.slide
     lastK.current = s.k ?? 0
   }
-  const winTitle = s.scene === "evo" ? ["session.py", "session.py", "session.py", s.k ? "session.py · chat" : "session.py", "3 arquivos · chat", "agente", "agentes", "agentes"][s.p!] : s.scene === "harness" ? "Harness · tarefas" : flow ? "Harness tradicional" : ""
+  const winTitle = s.scene === "evo" ? ["session.py", "session.py", "session.py", "session.py · chat", "3 arquivos · chat", "agente", "agentes", "agentes"][s.p!] : s.scene === "harness" ? "Harness · tarefas" : flow ? "Harness tradicional" : ""
 
   return (
     <FreshCtx.Provider value={st.fresh}>
@@ -147,7 +147,7 @@ export function Deck() {
           <div className="win" data-show={g.a.show} data-bar={g.bar} style={style(g.a)}>
             <div className="bar"><i /><i /><i /><span>{winTitle}</span></div>
             <div className="body">
-              <Layer on={s.scene === "evo"}><Evolution p={s.p ?? 7} k={s.k ?? (s.p === undefined ? 3 : 0)} /></Layer>
+              <Layer on={s.scene === "evo"}><Evolution p={s.p ?? 7} k={s.k ?? (s.p === undefined ? EVO_K[7] - 1 : 0)} /></Layer>
               {appLoaded && <AppTour region={region} size={size} on={s.scene === "app"} />}
               <Layer on={s.scene === "harness"}><Harness k={s.k ?? 0} /></Layer>
               <Layer on={flow}><FlowLeft flow={s.flow ?? 0} k={s.k ?? 0} /></Layer>
@@ -193,10 +193,10 @@ export function Deck() {
                 ["Decidir uma vez", "Pedidos iguais viram um cartão, com recomendada e registro."],
                 ["Entregar o que começou", "O limite de 3 tarefas ativas e o “Você parou aqui” levam cada uma até o fim."],
               ].map(([t, d], i) => (
-                <li key={t} className="rv" data-off={(s.k ?? CLOSE_K) < i + 1} style={{ ["--i" as string]: 0 }}><Glyph s="done" size={12} /><b>{t}</b><span>{d}</span></li>
+                <li key={t} className="rv" data-off={(s.k ?? CLOSE_K) < 1} style={{ transitionDelay: `${i * 160}ms` }}><Glyph s="done" size={12} /><b>{t}</b><span>{d}</span></li>
               ))}
             </ul>
-            <a className="rv" data-off={(s.k ?? CLOSE_K) < 3} href="./index.html" onClick={(e) => e.stopPropagation()}>Abrir o protótipo</a>
+            <a className="rv" data-off={(s.k ?? CLOSE_K) < 1} style={{ transitionDelay: "480ms" }} href="./index.html" onClick={(e) => e.stopPropagation()}>Abrir o protótipo</a>
           </Layer>
         </div>
       </div>

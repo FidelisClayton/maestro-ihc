@@ -9,23 +9,18 @@ const URLS: Record<TourView, string> = {
   plan: Q + "scene=s0920&view=planejamento",
   caixa: Q + "scene=s1055&view=caixa",
   conv: Q + "scene=s1000&task=bug&tab=conversa",
-  chat: Q + "scene=s1055&task=rel&tab=conversa",
   orq: Q + "scene=s1055&task=rel&tab=orquestracao",
   rev: Q + "scene=s1645&task=rel&tab=revisao",
-  revc: Q + "scene=s1645&task=rel&tab=revisao",
   ret: "./index.html?scene=s1055", // without demo=1 the resume card is open
 }
 const VIEWS = Object.keys(URLS) as TourView[]
-
-/** Views that start scrolled to a part of the page: text of the element to bring to the middle of the screen. */
-const SCROLL: Partial<Record<TourView, string>> = { revc: "Revisão dos colegas" }
 
 // Camera travel matches the .cam transition in tour.css; a hop between two zooms first pulls back to the whole screen.
 const MOVE_MS = 800
 const FADE_MS = 500
 const SWITCH_AT = 480
 
-/** After the iframe's app has rendered, bring the part of the page this view is about to the middle of the screen. */
+/** Once the iframe loads, route its keys to the deck. */
 function settle(view: TourView, f: HTMLIFrameElement) {
   // The app inside may take focus (the resume dialog does): hand every key to the deck so → and ← keep working.
   f.contentWindow?.addEventListener(
@@ -37,13 +32,6 @@ function settle(view: TourView, f: HTMLIFrameElement) {
     },
     true,
   )
-  const text = SCROLL[view]
-  if (!text) return
-  setTimeout(() => {
-    const doc = f.contentDocument
-    const li = doc && [...doc.querySelectorAll("li")].find((e) => e.textContent?.startsWith(text))
-    li?.scrollIntoView({ block: "center" })
-  }, 900)
 }
 
 /**

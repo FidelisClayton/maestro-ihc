@@ -58,36 +58,44 @@ const CMD = "$ python -m pytest"
 const ERR = "auth/session.py:34: NameError: o nome 'refresh' não foi definido"
 const OK = "14 testes passaram em 0,42 s"
 
-const s0 = T(0, 1, BASE.join("\n"), 250, 32)
-const s1 = T(1, 3, BASE.join("\n"), 350, 42)
-const a4 = T(1, 4, "    session.re", 300, 30)
-const pop4 = E(1, 4, a4.end + 150)
+// grey blocks first, then the real parts arrive (up*) and the text types
+const up0 = E(0, 0, 600)
+const s0 = T(0, 0, BASE.join("\n"), 900, 32)
+const up1 = E(1, 1, 900)
+const s1 = T(1, 1, BASE.join("\n"), 1200, 42)
+const up2 = E(1, 2, 250)
+const a4 = T(1, 2, "    session.re", 1000, 30)
+const pop4 = E(1, 2, a4.end + 150)
 const sel4 = [pop4.ms + 450, pop4.ms + 650, pop4.ms + 850]
-const acc4 = E(1, 4, pop4.ms + 1100)
-const b4 = T(1, 4, " = int(time.time())", acc4.ms + 250, 36)
-const cmd1 = T(1, 7, CMD, 400, 36)
-const err1 = E(1, 7, cmd1.end + 350)
+const acc4 = E(1, 2, pop4.ms + 1100)
+const b4 = T(1, 2, " = int(time.time())", acc4.ms + 250, 36)
+const up3 = E(1, 3, 250)
+const cmd1 = T(1, 3, CMD, 700, 36)
+const err1 = E(1, 3, cmd1.end + 350)
 const s2 = T(2, 0, "left <", 300, 26)
 const think2 = E(2, 0, s2.end + 250)
 const ghost2 = E(2, 1, 500)
 const acc2 = E(2, 2, 250)
-const m1 = T(3, 2, MSG1, 350, 34)
-const send3 = E(3, 2, m1.end + 450)
-const r1 = T(3, 3, R1, 300, 55)
-const edit3 = E(3, 4, 250)
-const cmd3 = T(3, 4, CMD, 800, 36)
-const ok3 = E(3, 4, cmd3.end + 300)
+const out2 = E(2, 2, 1250) // zoom back out after the Tab
+const m1 = T(3, 0, MSG1, 900, 34) // the chat pane slides in first
+const send3 = E(3, 0, m1.end + 450)
+const r1 = T(3, 1, R1, 300, 55)
+const edit3 = E(3, 2, 250)
+const cmd3 = T(3, 2, CMD, 800, 36)
+const ok3 = E(3, 2, cmd3.end + 300)
 const m2 = T(4, 0, MSG2, 350, 34)
 const send4 = E(4, 0, m2.end + 450)
 const r2 = T(4, 0, R2, send4.ms + 300, 55)
-const tokS = T(4, 1, TOKEN_PY, 350, 110)
-const testS = T(4, 2, TEST_PY, 350, 110)
-const d1 = T(4, 3, D1, 450, 110)
-const d2 = T(4, 3, D2, d1.end + 250, 110)
-const d3 = T(4, 3, D3, d2.end + 250, 110)
+// the agent edits two more files while its reply streams
+const tokS = T(4, 0, TOKEN_PY, send4.ms + 500, 110)
+const testS = T(4, 0, TEST_PY, tokS.end + 300, 110)
+const d1 = T(4, 1, D1, 450, 110)
+const d2 = T(4, 1, D2, d1.end + 250, 110)
+const d3 = T(4, 1, D3, d2.end + 250, 110)
 const run0 = T(5, 0, RUNMSG, 700, 32)
-const st5 = STEPS5.map((s, i) => T(5, 1, s, 300 + i * 1150, 55))
-const fin5 = T(5, 1, FINAL, 300 + STEPS5.length * 1150, 60)
+const st0 = run0.end + 400
+const st5 = STEPS5.map((s, i) => T(5, 0, s, st0 + i * 1150, 55))
+const fin5 = T(5, 0, FINAL, st0 + STEPS5.length * 1150, 60)
 
 const NAMES = ["Relatórios", "Login", "Refatoração", "PR #512", "Relatórios"]
 const QS: [number, string][] = [
@@ -98,20 +106,22 @@ const ERRS: [number, string][] = [
   [4, "Testes falharam · 3 de 14"], [1, "Build quebrado: ModuleNotFoundError"], [14, "Timeout na API"],
   [3, "Conflito de merge em auth/session.py"], [6, "Sem memória (exit 137)"], [12, "Lint: 12 erros"],
 ]
-const QSC = QS.map(([tile, s], i) => ({ tile, ...T(6, 1, s, 300 + i * 300, 45) }))
-const ERC = ERRS.map(([tile, s], i) => ({ tile, ...T(6, 2, s, 300 + i * 300, 45) }))
+const QSC = QS.map(([tile, s], i) => ({ tile, ...T(6, 0, s, 1100 + i * 300, 45) }))
+const ERC = ERRS.map(([tile, s], i) => ({ tile, ...T(6, 1, s, 300 + i * 300, 45) }))
 
-// facts (step 7): counters run linearly, visuals pop in
-const FACT_DUR = [1300, 1400, 0, 0]
-FACT_DUR.forEach((d, k) => d && mark(7, k, d + 150))
-const prog = (k: number, n: number, t: number, dur: number) => {
+// facts (step 7): two per press; counters run linearly, visuals pop in
+mark(7, 0, 1900)
+const prog = (k: number, n: number, t: number, dur: number, delay = 150) => {
   const m = N(7, k)
-  return n > m ? 1 : n < m ? 0 : Math.min(1, Math.max(0, (t - 150) / dur))
+  return n > m ? 1 : n < m ? 0 : Math.min(1, Math.max(0, (t - delay) / dur))
 }
 
 /* ---------- code view ---------- */
 type Ln = { t: string; ghost?: string; flash?: boolean; caret?: boolean; think?: boolean; hint?: boolean }
 type View = { L: Ln[]; first: number; file: "session" | "token" | "test"; popup: number | null; squig: boolean }
+
+const tokOn = (n: number, t: number) => at({ n: N(4, 0), ms: tokS.start }, n, t)
+const testOn = (n: number, t: number) => at({ n: N(4, 0), ms: testS.start }, n, t)
 
 const typed = (s: Sc, n: number, t: number): Ln[] => {
   const L: Ln[] = txt(s, n, t).split("\n").map((x) => ({ t: x }))
@@ -121,34 +131,30 @@ const typed = (s: Sc, n: number, t: number): Ln[] => {
 
 function view(n: number, t: number): View {
   const v: View = { L: [], first: FIRST, file: "session", popup: null, squig: false }
-  if (n >= N(4, 1)) {
-    v.file = n >= N(4, 2) ? "test" : "token"
+  if (tokOn(n, t)) {
+    const s = testOn(n, t) ? testS : tokS
+    v.file = s === testS ? "test" : "token"
     v.first = 1
-    v.L = typed(v.file === "test" ? testS : tokS, n, t)
-    if (done(v.file === "test" ? testS : tokS, n, t)) v.L[v.L.length - 1].caret = false
+    v.L = typed(s, n, t)
+    if (done(s, n, t)) v.L[v.L.length - 1].caret = false
     return v
   }
-  if (n < N(0, 1)) return v
-  if (n <= N(0, 2)) {
-    v.L = typed(s0, N(0, 1), n === N(0, 1) ? t : Infinity)
+  if (n <= N(0, 1)) {
+    v.L = typed(s0, N(0, 0), n === N(0, 0) ? t : Infinity)
     return v
   }
-  if (n < N(1, 3)) {
+  if (n === N(1, 0)) {
     v.L = BASE.map((x) => ({ t: x }))
     return v
   }
-  if (n === N(1, 3)) {
+  if (n === N(1, 1)) {
     v.L = typed(s1, n, t)
     return v
   }
   const L: Ln[] = BASE.map((x) => ({ t: x }))
-  if (n < N(1, 4)) {
-    v.L = L
-    return v
-  }
   // new line 4 (refreshed_at), typed with the autocomplete popup
   let l4: Ln
-  if (n === N(1, 4)) {
+  if (n === N(1, 2)) {
     if (t < acc4.ms) {
       l4 = { t: shown(a4, t), caret: true }
       if (t >= pop4.ms) v.popup = sel4.filter((x) => t >= x).length
@@ -161,11 +167,11 @@ function view(n: number, t: number): View {
     L[2] = { t: "    if left <", ghost: at(ghost2, n, t) || n === N(2, 2) ? " 60:" : undefined, caret: true, hint: at(ghost2, n, t) || n === N(2, 2) }
   else if (n >= N(2, 2)) L[2] = { t: "    if left < 60:" }
   // line 3: the chat edit
-  if (n === N(3, 4)) L[3] = t < edit3.ms ? L[3] : { t: NEW3, flash: isFinite(t) }
-  else if (n > N(3, 4)) L[3] = { t: NEW3 }
+  if (n === N(3, 2)) L[3] = t < edit3.ms ? L[3] : { t: NEW3, flash: isFinite(t) }
+  else if (n > N(3, 2)) L[3] = { t: NEW3 }
   if (n === N(2, 1) && t < ghost2.ms) L[2].caret = true
   v.L = L
-  v.squig = n >= N(1, 7) && !(n > N(3, 4) || (n === N(3, 4) && t >= edit3.ms))
+  v.squig = at(err1, n, t) && !at(edit3, n, t)
   return v
 }
 
@@ -238,7 +244,7 @@ function Diffs({ n, t }: { n: number; t: number }) {
           </div>
         ) : null
       )}
-      {at({ n: N(4, 3), ms: d3.end }, n, t) && <p className="fx">Uma alteração por vez. Nada entra sem você ler.</p>}
+      {at({ n: N(4, 1), ms: d3.end }, n, t) && <p className="fx">Uma alteração por vez. Nada entra sem você ler.</p>}
     </div>
   )
 }
@@ -246,8 +252,8 @@ function Diffs({ n, t }: { n: number; t: number }) {
 function Chat({ n, t }: { n: number; t: number }) {
   const sent1 = at(send3, n, t)
   const sent2 = at(send4, n, t)
-  const composing = (n === N(3, 2) && !sent1) || (n === N(4, 0) && !sent2)
-  const comp = n === N(3, 2) ? txt(m1, n, t) : n === N(4, 0) ? txt(m2, n, t) : ""
+  const composing = (n === N(3, 0) && !sent1) || (n === N(4, 0) && !sent2)
+  const comp = n === N(3, 0) ? txt(m1, n, t) : n === N(4, 0) ? txt(m2, n, t) : ""
   const reply = (s: Sc) => {
     const x = txt(s, n, t)
     return x ? <div className="a fx">{x}{!done(s, n, t) && <span className="caret" aria-hidden />}</div> : null
@@ -270,7 +276,7 @@ function Chat({ n, t }: { n: number; t: number }) {
 }
 
 function AgentRun({ n, t }: { n: number; t: number }) {
-  const k1 = N(5, 1)
+  const k1 = N(5, 0)
   const started = (i: number) => n > k1 || (n === k1 && t >= st5[i].start)
   const finStarted = n > k1 || (n === k1 && t >= fin5.start)
   return (
@@ -302,11 +308,11 @@ function Grid({ n, t, dim }: { n: number; t: number; dim: boolean }) {
   return (
     <div className="grid15" data-dim={dim}>
       <div className="counts">
-        <div className="count rv" data-off={n < N(6, 1)} data-n={qs.length}>
+        <div className="count rv" data-off={!go(QSC[0])} data-n={qs.length}>
           <Glyph s="waiting" size={16} />
           <b>{qs.length}</b> esperando você
         </div>
-        <div className="count err rv" data-off={n < N(6, 2)}>
+        <div className="count err rv" data-off={n < N(6, 1)}>
           <Glyph s="error" size={16} />
           <b>{es.length}</b> com erro
         </div>
@@ -342,8 +348,8 @@ const CARDS = ["D1", "D2", "D3", "D4"]
 function Facts({ n, t }: { n: number; t: number }) {
   const fresh = useContext(FreshCtx)
   const u0 = prog(0, n, t, 1100)
-  const u1 = prog(1, n, t, 1200)
-  const off = (k: number) => n < N(7, k)
+  const u1 = prog(0, n, t, 1200, 550)
+  const off = (c: number) => n < N(7, c >> 1) // two facts per press
   return (
     <div className="facts" data-still={!fresh}>
       <div className="cell rv" data-off={off(0)}>
@@ -539,34 +545,28 @@ function Statusbar({ off, errs }: { off: boolean; errs: number }) {
   )
 }
 
-/** Grey placeholder blocks that crossfade into the real part when it arrives. */
-function Skel({ p, k }: { p: number; k: number }) {
+/** Grey placeholder blocks that crossfade into the real part when it arrives: z the editor of era 0, a/b/c the IDE parts still to come. */
+function Skel({ z, a, b: bb, c }: { z: boolean; a: boolean; b: boolean; c: boolean }) {
   const b = (key: string, x: number, y: number, w: number, h: number, on: boolean, cls = "") => (
     <i key={key} className={`sk ${cls}`} data-on={on} style={{ insetInlineStart: x, insetBlockStart: y, inlineSize: w, blockSize: h }} />
   )
   const q = (a: number, c: number) => Array.from({ length: c }, (_, i) => a + i)
-  if (p === 0)
-    return (
-      <>
-        {b("t", 12, 9, 110, 16, k === 0)}
-        {q(0, 7).map((i) => b("l" + i, 64, 50 + 26 * i + 8, 220 + ((i * 97) % 380), 10, k === 0))}
-      </>
-    )
-  const on = (m: number) => p === 1 && k < m
   return (
     <>
-      {q(0, 8).map((i) => b("m" + i, 14 + i * 76, 9, 46 + (i % 3) * 8, 8, on(1)))}
-      {q(0, 9).map((i) => b("tb" + i, 14 + i * 34 + (i > 4 ? 40 : 0), 38, 24, 14, on(1)))}
-      {q(0, 6).map((i) => b("a" + i, 12, 76 + i * 44, 20, 20, on(2)))}
-      {q(0, 8).map((i) => b("tr" + i, 60 + (i % 3) * 14, 84 + i * 24, 70 + ((i * 37) % 90), 10, on(2)))}
-      {b("tab", 274, 70, 110, 18, on(3))}
-      {q(0, 6).map((i) => b("cl" + i, 324, 144 + i * 26, 160 + ((i * 97) % 380), 10, on(3)))}
-      {q(0, 10).map((i) => b("mm" + i, 1034, 150 + i * 8, 20 + ((i * 17) % 32), 3, on(5)))}
-      {q(0, 7).map((i) => b("d" + i, 1116, 80 + i * 30, 90 + ((i * 41) % 110), 10, on(6)))}
-      {b("ts", 280, 466, 220, 12, on(7))}
-      {q(0, 3).map((i) => b("tl" + i, 280, 500 + i * 22, 180 + i * 60, 9, on(7)))}
-      {b("sb", 0, H - 22, W, 22, on(8), "bg")}
-      {q(0, 4).map((i) => b("s" + i, 14 + i * 90, H - 15, 60, 8, on(8)))}
+      {b("t", 12, 9, 110, 16, z)}
+      {q(0, 7).map((i) => b("l" + i, 64, 50 + 26 * i + 8, 220 + ((i * 97) % 380), 10, z))}
+      {q(0, 8).map((i) => b("m" + i, 14 + i * 76, 9, 46 + (i % 3) * 8, 8, a))}
+      {q(0, 9).map((i) => b("tb" + i, 14 + i * 34 + (i > 4 ? 40 : 0), 38, 24, 14, a))}
+      {q(0, 6).map((i) => b("a" + i, 12, 76 + i * 44, 20, 20, a))}
+      {q(0, 8).map((i) => b("tr" + i, 60 + (i % 3) * 14, 84 + i * 24, 70 + ((i * 37) % 90), 10, a))}
+      {b("tab", 274, 70, 110, 18, a)}
+      {q(0, 6).map((i) => b("cl" + i, 324, 144 + i * 26, 160 + ((i * 97) % 380), 10, a))}
+      {q(0, 10).map((i) => b("mm" + i, 1034, 150 + i * 8, 20 + ((i * 17) % 32), 3, bb))}
+      {q(0, 7).map((i) => b("d" + i, 1116, 80 + i * 30, 90 + ((i * 41) % 110), 10, bb))}
+      {b("ts", 280, 466, 220, 12, c)}
+      {q(0, 3).map((i) => b("tl" + i, 280, 500 + i * 22, 180 + i * 60, 9, c))}
+      {b("sb", 0, H - 22, W, 22, c, "bg")}
+      {q(0, 4).map((i) => b("s" + i, 14 + i * 90, H - 15, 60, 8, c))}
     </>
   )
 }
@@ -577,21 +577,21 @@ export function Evolution({ p, k }: { p: number; k: number }) {
   const fresh = useContext(FreshCtx)
   const full = p === 1
   const ide = full ? "full" : p >= 2 && p <= 4 ? "lite" : "off"
-  const gate = (m: number) => full && k < m // parts of the IDE that arrive one press at a time
+  const gate = (e: Ev) => full && !at(e, n, t) // parts of the IDE that arrive during its press
   const act = full ? 44 : 0
   const dbg = full ? 360 : 0
   const tree = p >= 1 && p <= 4 ? 220 : 0
-  const chat = (p === 3 && k >= 1) || p === 4 ? 400 : p === 5 ? W : 0
+  const chat = p === 3 || p === 4 ? 400 : p === 5 ? W : 0
   const edW = p >= 5 ? 0 : W - act - tree - chat - dbg
   const term = p >= 1 && p <= 4 ? (full ? 176 : 150) : 0
   const v = view(n, t)
-  const edOff = (p === 0 && k === 0) || gate(3)
+  const edOff = (p === 0 && !at(up0, n, t)) || gate(up1)
   const fileName = { session: "session.py", token: "token.py", test: "test_login.py" }[v.file]
-  const broken = n >= N(1, 7) && n < N(3, 4)
-  const fixedNow = n === N(3, 4)
-  const termErr = n >= N(1, 7) && !(n >= N(3, 4))
-  const termOk = n >= N(3, 4)
-  const zoom = p === 2 && (k === 1 || k === 2)
+  const broken = n >= N(1, 3) && n < N(3, 2)
+  const fixedNow = n === N(3, 2)
+  const termErr = n >= N(1, 3) && !(n >= N(3, 2))
+  const termOk = n >= N(3, 2)
+  const zoom = p === 2 && (k === 1 || (k === 2 && !at(out2, n, t)))
   return (
     <div
       className="evo"
@@ -599,11 +599,11 @@ export function Evolution({ p, k }: { p: number; k: number }) {
       data-still={!fresh}
       style={{ inlineSize: W, blockSize: H, transform: camera(zoom) }}
     >
-      <Menubar off={gate(1)} />
-      <Toolbar off={gate(1)} />
-      <Activity off={gate(2)} />
+      <Menubar off={gate(up1)} />
+      <Toolbar off={gate(up1)} />
+      <Activity off={gate(up1)} />
       <div className="pane tree" style={{ insetInlineStart: act, inlineSize: tree }}>
-        <div className="tin rv" data-off={gate(2)}>
+        <div className="tin rv" data-off={gate(up1)}>
           <div className="thead x" style={D(40)}>
             <span>Explorador</span>
             <ListTree size={13} />
@@ -626,8 +626,8 @@ export function Evolution({ p, k }: { p: number; k: number }) {
         <div className="edin">
           <div className="tabs rv" data-off={edOff}>
             <span data-on={v.file === "session"}>session.py</span>
-            {p === 4 && k >= 1 && <span data-on={v.file === "token"}>token.py</span>}
-            {p === 4 && k >= 2 && <span data-on={v.file === "test"}>test_login.py</span>}
+            {p === 4 && tokOn(n, t) && <span data-on={v.file === "token"}>token.py</span>}
+            {p === 4 && testOn(n, t) && <span data-on={v.file === "test"}>test_login.py</span>}
           </div>
           <div className="crumb rv" aria-hidden data-off={edOff}>
             <span className="x" style={D(110)}>
@@ -635,21 +635,21 @@ export function Evolution({ p, k }: { p: number; k: number }) {
             </span>
           </div>
           <div className="codewrap">
-            <Code v={v} hl={!(p === 0 && k < 2)} cur={full && k >= 6} bp={full} off={edOff} />
-            <Minimap off={gate(5)} />
-            {p === 4 && k >= 3 && <Diffs n={n} t={t} />}
+            <Code v={v} hl={!(p === 0 && k < 1)} cur={full && at(up2, n, t)} bp={full} off={edOff} />
+            <Minimap off={gate(up2)} />
+            {p === 4 && k >= 1 && <Diffs n={n} t={t} />}
           </div>
           <div className="term" style={{ blockSize: term }}>
-            <div className="tstrip rv" aria-hidden data-off={gate(7)}>
+            <div className="tstrip rv" aria-hidden data-off={gate(up3)}>
               <span className="x" style={D(140)} data-on>Terminal</span>
               <span className="x" style={D(150)}>Problemas {broken && <b>1</b>}</span>
               <span className="x" style={D(160)}>Saída</span>
               <span className="x" style={D(170)}>Console de depuração</span>
             </div>
-            <div className="tin rv" data-off={gate(7)}>
+            <div className="tin rv" data-off={gate(up3)}>
               {termErr && (
                 <>
-                  <div>{n === N(1, 7) ? txt(cmd1, n, t) : CMD}</div>
+                  <div>{n === N(1, 3) ? txt(cmd1, n, t) : CMD}</div>
                   {at(err1, n, t) && <div className="err fx">{ERR}</div>}
                 </>
               )}
@@ -667,10 +667,10 @@ export function Evolution({ p, k }: { p: number; k: number }) {
         {p >= 5 ? <div className="chin"><AgentRun n={n} t={t} /></div> : p >= 3 && <Chat n={n} t={t} />}
       </div>
       <div className="pane dbg" style={{ insetInlineStart: W - dbg, inlineSize: dbg }}>
-        <Debugger off={gate(6)} />
+        <Debugger off={gate(up2)} />
       </div>
-      <Statusbar off={gate(8)} errs={broken ? 1 : 0} />
-      <Skel p={p} k={k} />
+      <Statusbar off={gate(err1)} errs={broken ? 1 : 0} />
+      <Skel z={p === 0 && !at(up0, n, t)} a={full && !at(up1, n, t)} b={full && !at(up2, n, t)} c={full && !at(up3, n, t)} />
       {p >= 6 && <Grid n={n} t={t} dim={p === 7} />}
       {p === 7 && <Facts n={n} t={t} />}
     </div>
