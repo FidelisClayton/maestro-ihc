@@ -2,12 +2,31 @@
 <html lang="pt-BR" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
-    <title>Maestro</title>
+    <title>Maestro · IHC 2026.2</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/entry.tsx"></script>
+    <main class="home">
+      <header>
+        <p class="who">Clayton Fidelis<span aria-hidden="true"> · </span><span>Interação Humano-Computador (IHC)</span><span aria-hidden="true"> · </span><span>2026.2</span></p>
+        <h1>Harness Otimizado para Desenvolvedores Neurodivergentes</h1>
+        <p class="sub"><b>Maestro:</b> orquestração de dezenas de agentes de IA para quem tem TDAH, autismo ou altas habilidades</p>
+      </header>
+      <nav aria-label="Escolha como ver o projeto">
+        <a class="choice" href="./app.html">
+          <strong>Protótipo</strong>
+          <span>O app interativo, com cenas do dia do Pedro</span>
+          <i aria-hidden="true">→</i>
+        </a>
+        <a class="choice" href="./deck.html">
+          <strong>Slide deck</strong>
+          <span>A apresentação animada; use → e ←</span>
+          <i aria-hidden="true">→</i>
+        </a>
+      </nav>
+      <footer><a href="https://github.com/FidelisClayton/maestro-ihc">Código no GitHub</a></footer>
+    </main>
+    <script type="module" src="/src/home/main.ts"></script>
   </body>
 </html>

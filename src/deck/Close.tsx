@@ -30,9 +30,9 @@ export function Close({ k }: { k: number }) {
           <li key={t} className="rv" data-off={k < 1 || app} style={{ transitionDelay: app ? "0ms" : `${i * 160}ms` }}><Glyph s="done" size={12} /><b>{t}</b><span>{d}</span></li>
         ))}
       </ul>
-      <a className="rv" data-off={k < 1 || app} style={{ transitionDelay: app ? "0ms" : "480ms" }} href="./index.html" onClick={(e) => e.stopPropagation()}>Abrir o protótipo</a>
+      <a className="rv" data-off={k < 1 || app} style={{ transitionDelay: app ? "0ms" : "480ms" }} href="./app.html" onClick={(e) => e.stopPropagation()}>Abrir o protótipo</a>
       <div className="cwin" data-on={app} aria-hidden={!app}>
-        <div className="cshot"><iframe src="./index.html?scene=s1055&demo=1" title="Protótipo Maestro · Painel" tabIndex={-1} onLoad={(e) => route(e.currentTarget)} /></div>
+        <div className="cshot"><iframe src="./app.html?scene=s1055&demo=1" title="Protótipo Maestro · Painel" tabIndex={-1} onLoad={(e) => route(e.currentTarget)} /></div>
         <a href="https://fidelisclayton.github.io/maestro-ihc" onClick={(e) => e.stopPropagation()}>fidelisclayton.github.io/maestro-ihc</a>
       </div>
     </>

@@ -3,7 +3,7 @@ import { REGIONS, type TourView } from "./steps"
 import { finishers, reduced } from "./ui"
 import "./tour.css"
 
-const Q = "./index.html?demo=1&"
+const Q = "./app.html?demo=1&"
 const URLS: Record<TourView, string> = {
   painel: Q + "scene=s1055",
   plan: Q + "scene=s0920&view=planejamento",
@@ -11,7 +11,7 @@ const URLS: Record<TourView, string> = {
   conv: Q + "scene=s1000&task=bug&tab=conversa",
   orq: Q + "scene=s1055&task=rel&tab=orquestracao",
   rev: Q + "scene=s1645&task=rel&tab=revisao",
-  ret: "./index.html?scene=s1055", // without demo=1 the resume card is open
+  ret: "./app.html?scene=s1055", // without demo=1 the resume card is open
 }
 const VIEWS = Object.keys(URLS) as TourView[]
 

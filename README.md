@@ -4,7 +4,8 @@ Protótipo de um harness para desenvolvedores neurodivergentes (TDAH, autismo, a
 
 **Tese:** a interface diz o estado. O desenvolvedor retoma o contexto olhando a tela, sem precisar perguntar a um agente o que aconteceu.
 
-- **Protótipo:** https://fidelisclayton.github.io/maestro-ihc/
+- **Início:** https://fidelisclayton.github.io/maestro-ihc/
+- **Protótipo:** https://fidelisclayton.github.io/maestro-ihc/app.html
 - **Apresentação:** https://fidelisclayton.github.io/maestro-ihc/deck.html (setas ou espaço avançam, ← volta)
 
 Tudo é simulado: não há agentes reais, API nem dados salvos fora do navegador.
@@ -39,7 +40,7 @@ Requer Node 22 ou mais novo.
 
 ```sh
 npm install
-npm run dev     # protótipo em /, apresentação em /deck.html
+npm run dev     # início em /, protótipo em /app.html, apresentação em /deck.html
 npm run build   # saída em dist/
 ```
 
