@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T20:35:39+00:00",
+  "title": "Design System: Maestro",
+  "extensions": {
+    "colorMeta": {
+      "window": {
+        "role": "neutral",
+        "displayName": "Window Graphite",
+        "canonical": "oklch(0.19 0.009 255)",
+        "light": "oklch(0.955 0.006 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 255)",
+          "oklch(0.26 0.005 255)",
+          "oklch(0.37 0.007 255)",
+          "oklch(0.48 0.008 255)",
+          "oklch(0.59 0.009 255)",
+          "oklch(0.7 0.008 255)",
+          "oklch(0.82 0.007 255)",
+          "oklch(0.95 0.005 255)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface Graphite",
+        "canonical": "oklch(0.225 0.009 255)",
+        "light": "oklch(0.992 0.002 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 255)",
+          "oklch(0.26 0.005 255)",
+          "oklch(0.37 0.007 255)",
+          "oklch(0.48 0.008 255)",
+          "oklch(0.59 0.009 255)",
+          "oklch(0.7 0.008 255)",
+          "oklch(0.82 0.007 255)",
+          "oklch(0.95 0.005 255)"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Graphite",
+        "canonical": "oklch(0.16 0.011 255)",
+        "light": "oklch(0.925 0.009 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 255)",
+          "oklch(0.26 0.007 255)",
+          "oklch(0.37 0.008 255)",
+          "oklch(0.48 0.009 255)",
+          "oklch(0.59 0.011 255)",
+          "oklch(0.7 0.01 255)",
+          "oklch(0.82 0.008 255)",
+          "oklch(0.95 0.007 255)"
+        ]
+      },
+      "popover": {
+        "role": "neutral",
+        "displayName": "Popover Graphite",
+        "canonical": "oklch(0.26 0.01 255)",
+        "light": "oklch(0.99 0.003 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 255)",
+          "oklch(0.26 0.006 255)",
+          "oklch(0.37 0.007 255)",
+          "oklch(0.48 0.009 255)",
+          "oklch(0.59 0.01 255)",
+          "oklch(0.7 0.009 255)",
+          "oklch(0.82 0.007 255)",
+          "oklch(0.95 0.006 255)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover Tint",
+        "canonical": "oklch(1 0 0 / 0.06)",
+        "light": "oklch(0.2 0.02 255 / 0.06)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 255)",
+          "oklch(0.26 0.002 255)",
+          "oklch(0.37 0.003 255)",
+          "oklch(0.48 0.003 255)",
+          "oklch(0.59 0.004 255)",
+          "oklch(0.7 0.004 255)",
+          "oklch(0.82 0.003 255)",
+          "oklch(0.95 0.002 255)"
+        ]
+      },
+      "selected": {
+        "role": "neutral",
+        "displayName": "Selected Tint",
+        "canonical": "oklch(1 0 0 / 0.1)",
+        "light": "oklch(0.2 0.02 255 / 0.1)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 255)",
+          "oklch(0.26 0.002 255)",
+          "oklch(0.37 0.003 255)",
+          "oklch(0.48 0.003 255)",
+          "oklch(0.59 0.004 255)",
+          "oklch(0.7 0.004 255)",
+          "oklch(0.82 0.003 255)",
+          "oklch(0.95 0.002 255)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(1 0 0 / 0.08)",
+        "light": "oklch(0.2 0.02 255 / 0.1)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 255)",
+          "oklch(0.26 0.002 255)",
+          "oklch(0.37 0.003 255)",
+          "oklch(0.48 0.003 255)",
+          "oklch(0.59 0.004 255)",
+          "oklch(0.7 0.004 255)",
+          "oklch(0.82 0.003 255)",
+          "oklch(0.95 0.002 255)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "oklch(1 0 0 / 0.15)",
+        "light": "oklch(0.2 0.02 255 / 0.18)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 255)",
+          "oklch(0.26 0.002 255)",
+          "oklch(0.37 0.003 255)",
+          "oklch(0.48 0.003 255)",
+          "oklch(0.59 0.004 255)",
+          "oklch(0.7 0.004 255)",
+          "oklch(0.82 0.003 255)",
+          "oklch(0.95 0.002 255)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.96 0.004 255)",
+        "light": "oklch(0.22 0.012 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 255)",
+          "oklch(0.26 0.002 255)",
+          "oklch(0.37 0.003 255)",
+          "oklch(0.48 0.003 255)",
+          "oklch(0.59 0.004 255)",
+          "oklch(0.7 0.004 255)",
+          "oklch(0.82 0.003 255)",
+          "oklch(0.95 0.002 255)"
+        ]
+      },
+      "fg-2": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "oklch(0.76 0.01 255)",
+        "light": "oklch(0.42 0.012 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 255)",
+          "oklch(0.26 0.006 255)",
+          "oklch(0.37 0.007 255)",
+          "oklch(0.48 0.009 255)",
+          "oklch(0.59 0.01 255)",
+          "oklch(0.7 0.009 255)",
+          "oklch(0.82 0.007 255)",
+          "oklch(0.95 0.006 255)"
+        ]
+      },
+      "fg-3": {
+        "role": "neutral",
+        "displayName": "Tertiary Ink",
+        "canonical": "oklch(0.64 0.012 255)",
+        "light": "oklch(0.52 0.012 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 255)",
+          "oklch(0.26 0.007 255)",
+          "oklch(0.37 0.009 255)",
+          "oklch(0.48 0.01 255)",
+          "oklch(0.59 0.012 255)",
+          "oklch(0.7 0.011 255)",
+          "oklch(0.82 0.009 255)",
+          "oklch(0.95 0.007 255)"
+        ]
+      },
+      "working": {
+        "role": "secondary",
+        "displayName": "Working Green",
+        "canonical": "oklch(0.76 0.15 150)",
+        "light": "oklch(0.55 0.14 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.071 150)",
+          "oklch(0.26 0.091 150)",
+          "oklch(0.37 0.11 150)",
+          "oklch(0.48 0.129 150)",
+          "oklch(0.59 0.148 150)",
+          "oklch(0.7 0.133 150)",
+          "oklch(0.82 0.112 150)",
+          "oklch(0.95 0.089 150)"
+        ]
+      },
+      "stopped": {
+        "role": "neutral",
+        "displayName": "Stopped Grey",
+        "canonical": "oklch(0.6 0.01 255)",
+        "light": "oklch(0.62 0.01 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 255)",
+          "oklch(0.26 0.006 255)",
+          "oklch(0.37 0.007 255)",
+          "oklch(0.48 0.009 255)",
+          "oklch(0.59 0.01 255)",
+          "oklch(0.7 0.009 255)",
+          "oklch(0.82 0.007 255)",
+          "oklch(0.95 0.006 255)"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Waiting Amber",
+        "canonical": "oklch(0.82 0.15 80)",
+        "light": "oklch(0.7 0.15 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.071 80)",
+          "oklch(0.26 0.091 80)",
+          "oklch(0.37 0.11 80)",
+          "oklch(0.48 0.129 80)",
+          "oklch(0.59 0.148 80)",
+          "oklch(0.7 0.133 80)",
+          "oklch(0.82 0.112 80)",
+          "oklch(0.95 0.089 80)"
+        ]
+      },
+      "amber-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "canonical": "oklch(0.84 0.13 82)",
+        "light": "oklch(0.48 0.11 65)",
+        "tonalRamp": [
+          "oklch(0.15 0.062 82)",
+          "oklch(0.26 0.078 82)",
+          "oklch(0.37 0.095 82)",
+          "oklch(0.48 0.112 82)",
+          "oklch(0.59 0.128 82)",
+          "oklch(0.7 0.115 82)",
+          "oklch(0.82 0.097 82)",
+          "oklch(0.95 0.077 82)"
+        ]
+      },
+      "amber-wash": {
+        "role": "primary",
+        "displayName": "Amber Wash",
+        "canonical": "oklch(0.82 0.15 80 / 0.09)",
+        "light": "oklch(0.7 0.15 75 / 0.1)",
+        "tonalRamp": [
+          "oklch(0.15 0.071 80)",
+          "oklch(0.26 0.091 80)",
+          "oklch(0.37 0.11 80)",
+          "oklch(0.48 0.129 80)",
+          "oklch(0.59 0.148 80)",
+          "oklch(0.7 0.133 80)",
+          "oklch(0.82 0.112 80)",
+          "oklch(0.95 0.089 80)"
+        ]
+      },
+      "ring": {
+        "role": "neutral",
+        "displayName": "Focus Ring",
+        "canonical": "oklch(0.74 0.14 256)",
+        "light": "oklch(0.55 0.19 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.01 255)",
+          "oklch(0.26 0.012 255)",
+          "oklch(0.37 0.015 255)",
+          "oklch(0.48 0.017 255)",
+          "oklch(0.59 0.02 255)",
+          "oklch(0.7 0.018 255)",
+          "oklch(0.82 0.015 255)",
+          "oklch(0.95 0.012 255)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Maestro Blue",
+        "canonical": "oklch(0.57 0.19 258)",
+        "light": "oklch(0.55 0.19 258)",
+        "tonalRamp": [
+          "oklch(0.2 0.123 258)",
+          "oklch(0.3 0.143 258)",
+          "oklch(0.4 0.162 258)",
+          "oklch(0.5 0.18 258)",
+          "oklch(0.6 0.181 258)",
+          "oklch(0.7 0.162 258)",
+          "oklch(0.8 0.143 258)",
+          "oklch(0.92 0.12 258)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Blue Ink",
+        "canonical": "oklch(0.79 0.12 255)",
+        "light": "oklch(0.47 0.19 258)",
+        "tonalRamp": [
+          "oklch(0.2 0.091 256)",
+          "oklch(0.3 0.105 256)",
+          "oklch(0.4 0.119 256)",
+          "oklch(0.5 0.133 256)",
+          "oklch(0.6 0.133 256)",
+          "oklch(0.7 0.119 256)",
+          "oklch(0.8 0.105 256)",
+          "oklch(0.92 0.088 256)"
+        ]
+      },
+      "accent-wash": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "oklch(0.6 0.18 258 / 0.16)",
+        "light": "oklch(0.55 0.19 258 / 0.09)",
+        "tonalRamp": [
+          "oklch(0.2 0.065 258)",
+          "oklch(0.3 0.075 258)",
+          "oklch(0.4 0.085 258)",
+          "oklch(0.5 0.095 258)",
+          "oklch(0.6 0.095 258)",
+          "oklch(0.7 0.085 258)",
+          "oklch(0.8 0.075 258)",
+          "oklch(0.92 0.063 258)"
+        ]
+      },
+      "chart-1": {
+        "role": "chart",
+        "displayName": "Chart Blue",
+        "canonical": "oklch(0.72 0.14 255)",
+        "light": "oklch(0.56 0.18 258)",
+        "tonalRamp": [
+          "oklch(0.2 0.091 255)",
+          "oklch(0.3 0.105 255)",
+          "oklch(0.4 0.119 255)",
+          "oklch(0.5 0.133 255)",
+          "oklch(0.6 0.133 255)",
+          "oklch(0.7 0.119 255)",
+          "oklch(0.8 0.105 255)",
+          "oklch(0.92 0.088 255)"
+        ]
+      },
+      "chart-2": {
+        "role": "chart",
+        "displayName": "Chart Teal",
+        "canonical": "oklch(0.76 0.11 195)",
+        "light": "oklch(0.6 0.11 195)",
+        "tonalRamp": [
+          "oklch(0.2 0.071 195)",
+          "oklch(0.3 0.083 195)",
+          "oklch(0.4 0.093 195)",
+          "oklch(0.5 0.104 195)",
+          "oklch(0.6 0.105 195)",
+          "oklch(0.7 0.094 195)",
+          "oklch(0.8 0.083 195)",
+          "oklch(0.92 0.069 195)"
+        ]
+      },
+      "chart-3": {
+        "role": "chart",
+        "displayName": "Chart Violet",
+        "canonical": "oklch(0.72 0.14 305)",
+        "light": "oklch(0.55 0.17 305)",
+        "tonalRamp": [
+          "oklch(0.2 0.091 305)",
+          "oklch(0.3 0.105 305)",
+          "oklch(0.4 0.119 305)",
+          "oklch(0.5 0.133 305)",
+          "oklch(0.6 0.133 305)",
+          "oklch(0.7 0.119 305)",
+          "oklch(0.8 0.105 305)",
+          "oklch(0.92 0.088 305)"
+        ]
+      },
+      "chart-4": {
+        "role": "chart",
+        "displayName": "Chart Pink",
+        "canonical": "oklch(0.74 0.13 350)",
+        "light": "oklch(0.6 0.18 350)",
+        "tonalRamp": [
+          "oklch(0.2 0.084 350)",
+          "oklch(0.3 0.098 350)",
+          "oklch(0.4 0.111 350)",
+          "oklch(0.5 0.123 350)",
+          "oklch(0.6 0.124 350)",
+          "oklch(0.7 0.111 350)",
+          "oklch(0.8 0.098 350)",
+          "oklch(0.92 0.082 350)"
+        ]
+      },
+      "chart-5": {
+        "role": "chart",
+        "displayName": "Chart Slate",
+        "canonical": "oklch(0.7 0.02 255)",
+        "light": "oklch(0.58 0.02 255)",
+        "tonalRamp": [
+          "oklch(0.2 0.013 255)",
+          "oklch(0.3 0.015 255)",
+          "oklch(0.4 0.017 255)",
+          "oklch(0.5 0.019 255)",
+          "oklch(0.6 0.019 255)",
+          "oklch(0.7 0.017 255)",
+          "oklch(0.8 0.015 255)",
+          "oklch(0.92 0.013 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Task title in the task view."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Toolbar window title and inspector heading."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Section headings in main area and inspector."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Rows, cells, event text, button labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, column headers, ruler labels, counts, tooltips."
+      },
+      "key": {
+        "displayName": "Key",
+        "purpose": "Keyboard caps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "dark: 0 12px 32px -8px oklch(0 0 0 / 0.55); light: 0 10px 28px -12px oklch(0.2 0.03 255 / 0.22)",
+        "purpose": "Scenes popover and hover cards, with a 1px line-strong ring (--shadow-pop)."
+      },
+      {
+        "name": "tooltip",
+        "value": "dark: 0 6px 20px -6px oklch(0 0 0 / 0.5); light: 0 4px 14px -6px oklch(0.2 0.03 255 / 0.2)",
+        "purpose": "Tooltips and chart tooltips (--shadow-tip)."
+      },
+      {
+        "name": "dialog",
+        "value": "dark: 0 24px 64px -16px oklch(0 0 0 / 0.6); light: 0 20px 56px -20px oklch(0.2 0.03 255 / 0.3)",
+        "purpose": "The resume card (--shadow-dialog)."
+      },
+      {
+        "name": "key-cap",
+        "value": "inset 0 0 0 1px var(--line-strong)",
+        "purpose": "Inset hairline on keyboard caps."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Panel width collapse and popover/tooltip fade."
+      },
+      {
+        "name": "panel",
+        "value": "width 200ms",
+        "purpose": "Sidebar and inspector collapse."
+      },
+      {
+        "name": "press",
+        "value": "transform 150ms, scale 0.97 (buttons) / 0.98 (rows)",
+        "purpose": "Press feedback; motion-safe only."
+      },
+      {
+        "name": "float",
+        "value": "opacity + scale 0.97 over 150ms",
+        "purpose": "Popover and tooltip enter/leave."
+      },
+      {
+        "name": "tooltip-delay",
+        "value": "300ms open, 0ms close",
+        "purpose": "Tooltip timing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "ruler-labels",
+        "value": "460px (container)",
+        "purpose": "Day ruler shows intermediate hour labels and 'você saiu' text above this ruler width."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "One per view: the recommended option, the next step, confirm.",
+      "html": "<button class=\"ds-btn-primary\">Retomar no ponto marcado <kbd>↵</kbd></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);font:500 13px var(--font-sans);cursor:default;transition:transform 150ms}.ds-btn-primary:hover{background:color-mix(in oklch,var(--accent),var(--fg) 12%)}.ds-btn-primary:active{background:color-mix(in oklch,var(--accent),var(--fg) 24%);transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-btn-primary kbd{font:500 11px/1 var(--font-sans);padding:0 5px;height:18px;display:inline-grid;place-items:center;border-radius:5px;background:oklch(1 0 0 / .15);box-shadow:inset 0 0 0 1px oklch(1 0 0 / .4)}"
+    },
+    {
+      "name": "Status Glyphs",
+      "kind": "custom",
+      "refersTo": "status-glyph",
+      "description": "The four-state status vocabulary: shape + color + word.",
+      "html": "<div class=\"ds-glyphs\"><span><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4.2\" fill=\"var(--working)\"/></svg>trabalhando</span><span><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\"><rect x=\"1\" y=\"1\" width=\"8\" height=\"8\" rx=\"1.5\" fill=\"var(--stopped)\"/></svg>parado</span><span class=\"ds-wait\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\"><path d=\"M5 0.8 9.4 9 0.6 9Z\" fill=\"var(--amber)\" stroke=\"var(--amber)\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/></svg>espera Pedro</span><span><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--fg-2)\" stroke-width=\"2.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>pronto</span></div>",
+      "css": ".ds-glyphs{display:flex;gap:16px;font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;font-size:13px;color:var(--fg)}.ds-glyphs span{display:inline-flex;align-items:center;gap:8px}.ds-wait{color:var(--amber-ink)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Actions that resume work: Onde eu estava?, Retomar, Encerrar.",
+      "html": "<button class=\"ds-btn-outline\">Retomar <kbd class=\"ds-kbd\">Ctrl</kbd><kbd class=\"ds-kbd\">⌫</kbd></button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--fg);font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;font-size:13px;font-weight:500;transition:transform 150ms}.ds-btn-outline:hover{background:var(--hover)}.ds-btn-outline:active{transform:scale(.97)}.ds-btn-outline:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-kbd{font:500 11px/1 inherit;display:inline-grid;place-items:center;min-inline-size:20px;block-size:18px;padding-inline:5px;border-radius:5px;color:var(--fg-2);background:var(--hover);box-shadow:inset 0 0 0 1px var(--line-strong)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Default button: quiet secondary actions.",
+      "html": "<button class=\"ds-btn-ghost\">Voltar ao Painel</button>",
+      "css": ".ds-btn-ghost{height:28px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--fg-2);font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;font-size:13px;font-weight:500;transition:transform 150ms}.ds-btn-ghost:hover{background:var(--hover);color:var(--fg)}.ds-btn-ghost:active{transform:scale(.97)}.ds-btn-ghost:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Sidebar search resting on the hover tint.",
+      "html": "<label class=\"ds-search\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input placeholder=\"Buscar\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:8px;height:32px;width:236px;padding:0 10px;border-radius:6px;background:var(--hover);color:var(--fg-3)}.ds-search:focus-within{outline:2px solid var(--ring)}.ds-search input{flex:1;border:0;background:transparent;outline:none;color:var(--fg);font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;font-size:13px}.ds-search input::placeholder{color:var(--fg-3)}"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "sidebar-row",
+      "description": "32px rows on the sidebar ground; selected is a neutral tint, the decision count is the only color.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-row ds-sel\">Painel</a><a class=\"ds-row\">Caixa de decisões<span class=\"ds-count\">3</span></a><a class=\"ds-row\">Registro de decisões</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:2px;width:236px;padding:12px;background:var(--sidebar);font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;font-size:13px}.ds-row{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;color:var(--fg-2);cursor:default}.ds-row:hover{background:var(--hover)}.ds-sel{background:var(--accent-wash);color:var(--fg)}.ds-count{margin-left:auto;padding:0 6px;border-radius:9999px;background:var(--amber-wash);color:var(--amber-ink);font-size:12px;font-weight:600;box-shadow:0 0 0 1px color-mix(in oklch,var(--amber) 40%,transparent)}"
+    },
+    {
+      "name": "Segment Bar",
+      "kind": "custom",
+      "refersTo": "segment-bar",
+      "description": "Progress as discrete parts with N de M text.",
+      "html": "<span class=\"ds-seg\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i><b>2 de 5</b></span>",
+      "css": ".ds-seg{display:inline-flex;align-items:center;gap:2px;font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;font-size:13px}.ds-seg i{width:20px;height:6px;border-radius:2px;background:var(--line-strong)}.ds-seg i.on{background:var(--accent)}.ds-seg b{margin-left:8px;font-weight:400;color:var(--accent)}"
+    },
+    {
+      "name": "Resume Strip",
+      "kind": "card",
+      "refersTo": "resume-strip-away",
+      "description": "Você parou aqui: the one amber-washed container.",
+      "html": "<section class=\"ds-resume\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"var(--amber)\" stroke=\"var(--amber)\" stroke-width=\"2\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/></svg><p><strong>Você parou aqui</strong> · <span>Bug de login</span></p><button class=\"ds-btn-outline\">Retomar</button></section>",
+      "css": ".ds-resume{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--amber-wash);box-shadow:0 0 0 1px color-mix(in oklch,var(--amber) 35%,transparent);font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;font-size:13px;color:var(--fg)}.ds-resume p{flex:1;margin:0}.ds-resume strong{color:var(--amber-ink)}.ds-resume .ds-btn-outline{height:28px;padding:0 10px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--fg);font:500 13px inherit}"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Highlighted code with file header, line numbers and added/removed tints.",
+      "html": "<figure class=\"ds-code\"><figcaption><span>auth/session.ts</span><span><b class=\"a\">+5</b> <b class=\"d\">−2</b></span></figcaption><pre><i class=\"d\">-  setTimeout(refresh, expiresAt - now)</i>\n<i class=\"a\">+  timer = setTimeout(refresh, wait)</i></pre></figure>",
+      "css": ".ds-code{margin:0;border-radius:8px;background:var(--window);box-shadow:0 0 0 1px var(--line);overflow:hidden;font-size:12px}.ds-code figcaption{display:flex;justify-content:space-between;padding:6px 12px;border-bottom:1px solid var(--line);font-family:ui-monospace,monospace}.ds-code b{font-weight:400}.ds-code .a{color:var(--working)}.ds-code .d{color:var(--del)}.ds-code pre{margin:0;padding:4px 0;font-family:ui-monospace,monospace;line-height:20px}.ds-code pre i{display:block;font-style:normal;padding:0 12px}.ds-code pre i.a{background:color-mix(in oklch,var(--working) 13%,transparent);color:var(--fg)}.ds-code pre i.d{background:color-mix(in oklch,var(--del) 13%,transparent);color:var(--fg)}"
+    },
+    {
+      "name": "Before and After",
+      "kind": "custom",
+      "refersTo": "before-after-after",
+      "description": "Two small panels for a visible change; \"Depois\" carries the blue wash.",
+      "html": "<div class=\"ds-ba\"><div><b>Antes</b><span>Tabela vazia, sem explicação</span></div><div class=\"ds-after\"><b>Depois</b><span>Mensagem e atalho para trocar o período</span></div></div>",
+      "css": ".ds-ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px}.ds-ba>div{padding:12px;border-radius:8px;box-shadow:0 0 0 1px var(--line-strong)}.ds-ba b{display:block;color:var(--fg-2)}.ds-ba span{color:var(--fg-3)}.ds-ba .ds-after{background:var(--accent-wash);box-shadow:0 0 0 1px color-mix(in oklch,var(--accent) 40%,transparent)}.ds-ba .ds-after b{color:var(--accent-ink)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Window",
+    "overview": "Maestro looks like a native macOS app that has gone still. A cool graphite ground, a darker sidebar, a slightly lifted main surface and hairline separators carry the whole structure; there are no cards, no gradients and no glow. The window is the working memory: state is drawn on the screen so Pedro reads where things stand instead of asking.\n\nColor does jobs. Blue is the one brand hue and means \"yours\": the primary action, the selected navigation item and tab, links, the focus ring, the recommended option and Pedro's own progress. Green, grey and amber stay the agent status vocabulary, and amber means exactly one thing: something waits for Pedro. A small categorical palette colors chart series only.\n\nAgent replies avoid walls of text by carrying one artifact per idea (code, chart, sequence or flow diagram, before and after, facts, steps).",
+    "keyCharacteristics": [
+      "Graphite neutrals tinted cool (hue 255), three ground tones: sidebar, window, surface.",
+      "Hairlines (line, line-strong) instead of boxes; depth only on floating layers.",
+      "One blue accent for \"yours\", a four-state status vocabulary for agents, amber reserved for Pedro.",
+      "A five-token chart palette, validated in both themes, used only for chart series.",
+      "System type at small sizes, semibold for headings, tabular numerals throughout.",
+      "Motion is limited to press feedback, panel width and popover fade; all of it is motion-safe."
+    ],
+    "rules": [
+      {
+        "name": "The Blue Means Yours Rule",
+        "body": "Blue marks what Pedro does or owns: act, navigate, select, follow a link, his progress. It is never an agent state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Means Pedro Rule",
+        "body": "Amber appears only where something waits for Pedro or marks where he stopped. It is never used for warnings, emphasis, links or brand.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Is Shape Rule",
+        "body": "Agent state is a shape plus a word plus a color. Color alone never carries it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Series Only Rule",
+        "body": "Chart-1 to chart-5 appear in chart series and nowhere else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "`font-variant-numeric: tabular-nums` is set on the body, so times, counts and \"2 de 5\" never shift width between scenes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight Not Size Rule",
+        "body": "New headings use 600 at 14-15px before reaching for a larger size; 20px is reserved for the one object the view is about.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Lists and tables are separated by `line` rules (top and bottom border plus dividers), never wrapped in cards or filled containers.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Window Rule",
+        "body": "Nothing attached to the window casts a shadow. A shadow means the element floats above the window and will go away.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pair every status color with its shape and its word (circle working, square stopped, triangle espera Pedro, check pronto).",
+      "Do reuse the Event Mark for any new timeline or event list, so the ruler and lists keep one vocabulary.",
+      "Do separate lists and tables with `line` hairlines and keep them on the surface.",
+      "Do show progress as segment bars with \"N de M\" text.",
+      "Do show keyboard shortcuts as key caps beside the action.",
+      "Do gate every transition behind `prefers-reduced-motion: no-preference` and hover styles behind fine pointers.",
+      "Do define every new color for both themes under the same token name.",
+      "Do use blue for what Pedro does or owns, and accent-wash for selection.",
+      "Do give every agent reply at most one artifact per idea, and a plain text for the slide deck."
+    ],
+    "donts": [
+      "Don't use amber for anything that does not wait for Pedro.",
+      "Don't wrap rows or sections in cards or filled boxes.",
+      "Don't show progress as a continuous percentage bar.",
+      "Don't animate color or background on theme-dependent elements.",
+      "Don't let the prototype scenes control borrow product styling.",
+      "Don't use blue, or any chart color, for agent state.",
+      "Don't add gradients, glow or a second accent hue.",
+      "Don't add shadows to anything attached to the window; floating layers use the shadow tokens."
+    ]
+  }
+}
