@@ -5,9 +5,9 @@ import { Maestro } from "./flows/Maestro"
 import { hlPy, script, shown } from "./py"
 import { useClock } from "./ui"
 
-const CPS = 170 // agent prose, characters per second
-const LINE = { code: 14, log: 16, md: 22 } // ms per streamed line
-const GAP = 250
+const CPS = 420 // agent prose, characters per second
+const LINE = { code: 6, log: 6, md: 8 } // ms per streamed line
+const GAP = 120
 
 type Row = { ev: Ev; entry: number; start: number; end: number; typed?: ReturnType<typeof script> }
 
@@ -17,7 +17,7 @@ function timeline(evs: Ev[], entry: number, row: Row[], at = 0) {
     let end = at
     let typed: Row["typed"]
     if (ev.t === "u") {
-      typed = script(ev.text, at, 45)
+      typed = script(ev.text, at, 90)
       end = typed.end
     } else if (ev.t === "a") end = at + (ev.text.length / CPS) * 1000
     else if (ev.t === "wait") end = at + ev.ms
