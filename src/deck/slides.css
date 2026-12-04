@@ -24,7 +24,7 @@
 .pcol { display: grid; gap: 0; }
 .pcard { display: grid; grid-template-columns: 30px 1fr; gap: 22px; padding-block: 26px; border-block-end: 1px solid var(--line); color: var(--accent-ink); }
 .pcard h3 { display: flex; align-items: baseline; gap: 14px; font-size: 26px; font-weight: 600; color: var(--fg); }
-.pcard h3 em { font-style: normal; font-size: 15px; font-weight: 500; color: var(--fg-3); }
+.pcard h3 em { font-style: normal; font-size: 19px; font-weight: 500; color: var(--fg-3); }
 .pcard p { margin-block-start: 6px; font-size: 21px; line-height: 1.4; color: var(--fg-2); }
 .meter { display: block; inline-size: 240px; block-size: 6px; margin-block-start: 14px; border-radius: 3px; background: var(--line-strong); overflow: clip; }
 .meter i { display: block; block-size: 100%; border-radius: 3px; background: var(--accent-ink); transform: scaleX(var(--w, 1)); transform-origin: left; }
@@ -40,7 +40,7 @@
 .three ul { gap: 14px; }
 .three li svg { flex: none; color: var(--accent-ink); }
 .trend { display: grid; place-items: center; inline-size: 32px; block-size: 32px; flex: none; border-radius: 8px; background: var(--selected); color: var(--fg-2); }
-.three .hint { display: block; margin-block-start: 22px; font-size: 16px; color: var(--fg-3); }
+.three .hint { display: block; margin-block-start: 22px; font-size: 19px; color: var(--fg-3); }
 .cause { padding-block: 16px; border-block-end: 1px solid var(--line); }
 .cause p { font-size: 23px; line-height: 1.35; }
 .cause b { font-weight: 600; color: var(--fg); }
@@ -48,7 +48,7 @@
 
 /* UML */
 .uml .ll { font-size: 20px; }
-.uml text { font-size: 17px; }
+.uml text { font-size: 19px; }
 .uml .edge text, .uml .elabel { fill: var(--fg-2); font-size: 18px; font-weight: 500; }
 .uml .edge path:first-child { stroke-width: 1.8; }
 .uml .box { stroke-width: 1.5; }
@@ -76,7 +76,7 @@
 .tpair p { margin-block: 12px 22px; font-size: 24px; color: var(--fg-2); }
 .mock { list-style: none; margin: 0; padding: 6px 0 0; display: grid; gap: 0; min-block-size: 190px; }
 .mock li { display: flex; align-items: center; gap: 14px; padding-block: 14px; border-block-end: 1px solid var(--line); font-size: 22px; color: var(--fg); }
-.mock li small { margin-inline-start: auto; font-size: 16px; color: var(--fg-3); }
+.mock li small { margin-inline-start: auto; font-size: 19px; color: var(--fg-3); }
 .mock.chat { display: grid; justify-items: start; gap: 12px; padding-block-start: 14px; }
 .mock .ask { padding: 8px 14px; border-radius: 14px; background: var(--selected); font-size: 20px; color: var(--fg-3); text-decoration: line-through; }
 .mock.chat i { display: block; block-size: 10px; inline-size: 100%; border-radius: 5px; background: var(--line-strong); }
@@ -86,19 +86,19 @@
 
 /* A proposta: arquitetura */
 .arch { position: relative; inline-size: 1440px; block-size: 640px; margin-inline: -0px; }
-.anode { position: absolute; inset-inline-start: 40px; inline-size: 150px; block-size: 36px; display: flex; align-items: center; gap: 10px; padding-inline: 12px; border-radius: 10px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); font-size: 16px; }
+.anode { position: absolute; inset-inline-start: 40px; inline-size: 150px; block-size: 36px; display: flex; align-items: center; gap: 10px; padding-inline: 12px; border-radius: 10px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); font-size: 19px; }
 .abox { position: absolute; inset-block-start: 30px; block-size: 410px; padding: 22px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); transition: opacity 320ms var(--ease-out), box-shadow 300ms var(--ease-out), background-color 300ms var(--ease-out); }
 .abox[data-off="true"] { opacity: 0; visibility: hidden; }
 .abox[data-ghost="true"] { background: transparent; box-shadow: 0 0 0 1.5px var(--line-strong); }
 @media (prefers-reduced-motion: no-preference) { .abox { transition: opacity 320ms var(--ease-out), translate 320ms var(--ease-out), box-shadow 300ms var(--ease-out), background-color 300ms var(--ease-out); } .abox[data-off="true"] { translate: 0 10px; } }
 .abox h3 { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; }
-.abox small { display: block; margin-block-start: 4px; font-size: 16px; color: var(--fg-3); }
-.abox ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 17px; line-height: 1.3; color: var(--fg-2); }
+.abox small { display: block; margin-block-start: 4px; font-size: 19px; color: var(--fg-3); }
+.abox ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 19px; line-height: 1.3; color: var(--fg-2); }
 .abox li { padding-inline-start: 16px; position: relative; }
 .abox li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0.55em; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--accent-ink); }
-.queue { position: absolute; inset-inline: 22px; inset-block-end: 22px; block-size: 56px; display: flex; align-items: flex-end; gap: 6px; padding: 0 12px 6px; border-radius: 10px; border: 1.5px dashed var(--line-strong); font-size: 14px; color: var(--fg-3); }
+.queue { position: absolute; inset-inline: 22px; inset-block-end: 22px; block-size: 56px; display: flex; align-items: flex-end; gap: 6px; padding: 0 12px 6px; border-radius: 10px; border: 1.5px dashed var(--line-strong); font-size: 18px; color: var(--fg-3); }
 .abox.pedro { padding: 18px; }
-.dcard2 { display: flex; align-items: center; gap: 10px; margin-block-start: 14px; padding: 12px; border-radius: 10px; background: var(--window); box-shadow: 0 0 0 1px var(--line-strong); font-size: 17px; line-height: 1.25; }
+.dcard2 { display: flex; align-items: center; gap: 10px; margin-block-start: 14px; padding: 12px; border-radius: 10px; background: var(--window); box-shadow: 0 0 0 1px var(--line-strong); font-size: 19px; line-height: 1.25; }
 .dcard2:first-of-type { margin-block-start: 22px; }
 .aedges { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
 .aedges path { fill: none; stroke: var(--fg-3); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -112,7 +112,7 @@
 .counter span { position: absolute; inset-inline: 0; font-size: 34px; color: var(--fg-2); }
 .counter b { font-weight: 600; color: var(--fg); }
 .afoot { position: absolute; inset-inline: 0; inset-block-start: 570px; text-align: center; font-size: 24px; color: var(--fg-2); }
-.legend { position: absolute; inset-inline-start: 40px; inset-block-start: 486px; display: flex; gap: 18px; font-size: 16px; color: var(--fg-2); }
+.legend { position: absolute; inset-inline-start: 40px; inset-block-start: 486px; display: flex; gap: 18px; font-size: 19px; color: var(--fg-2); }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend .pt { position: static; inline-size: 10px; block-size: 10px; }
 .elab.two { inline-size: 136px; white-space: nowrap; }

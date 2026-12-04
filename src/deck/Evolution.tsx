@@ -579,7 +579,7 @@ export function Evolution({ p, k }: { p: number; k: number }) {
   const ide = full ? "full" : p >= 2 && p <= 4 ? "lite" : "off"
   const gate = (m: number) => full && k < m // parts of the IDE that arrive one press at a time
   const act = full ? 44 : 0
-  const dbg = full ? 260 : 0
+  const dbg = full ? 360 : 0
   const tree = p >= 1 && p <= 4 ? 220 : 0
   const chat = (p === 3 && k >= 1) || p === 4 ? 400 : p === 5 ? W : 0
   const edW = p >= 5 ? 0 : W - act - tree - chat - dbg
