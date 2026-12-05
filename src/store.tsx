@@ -28,6 +28,17 @@ const ALL = COMMENTS.map((c) => c.id)
 const initPr = (rv: PrStage = "none"): Pr => ({ rv, live: false, done: rv === "approved" ? ALL : [], busy: [], auto: false })
 
 export type TaskTab = "conversa" | "orquestracao" | "revisao" | "plano"
+
+const SCENE_FOCUS: Record<string, { view?: State["view"]; task?: string; tab?: TaskTab }> = {
+  s0920: { view: "planejamento" },
+  s1000: { task: "bug", tab: "conversa" },
+  s1055: { view: "painel" },
+  s1057: { view: "registro" },
+  s1600: { task: "rel", tab: "revisao" },
+  s1620: { task: "rel", tab: "revisao" },
+  s1645: { task: "rel", tab: "revisao" },
+  s1710: { view: "painel" },
+}
 type State = {
   plan: Plan
   scene: SceneId
@@ -123,7 +134,12 @@ function reduce(s: State, a: Action): State {
   switch (a.type) {
     case "scene": {
       const sc = SCENES.find((x) => x.id === a.id)!
-      return { ...s, scene: a.id, task: null, view: a.id === "s0920" ? "planejamento" : "painel", plan: a.id === "s0920" ? initPlan() : s.plan, sel: null, answers: seeded(a.id), resume: a.id === "s1055" ? "auto" : null, fileOpen: false, fix: sc.fix ?? "none", steps: sc.steps ?? 0, pr: initPr(sc.pr), focusOn: sc.focus !== null, sent: {} }
+      const next: State = { ...s, scene: a.id, task: null, view: a.id === "s0920" ? "planejamento" : "painel", plan: a.id === "s0920" ? initPlan() : s.plan, sel: null, answers: seeded(a.id), resume: a.id === "s1055" ? "auto" : null, fileOpen: false, fix: sc.fix ?? "none", steps: sc.steps ?? 0, pr: initPr(sc.pr), focusOn: sc.focus !== null, sent: {} }
+      // Each scene opens on the page its moment is about.
+      const f = SCENE_FOCUS[a.id]
+      if (!f?.task) return f?.view ? { ...next, view: f.view } : next
+      const opened = reduce(next, { type: "task", id: f.task })
+      return f.tab ? reduce(opened, { type: "pick", tab: f.tab }) : opened
     }
     case "task":
       return { ...s, task: a.id, pick: null, orqFocus: null, view: "painel", resume: null, fileOpen: !!a.file }
